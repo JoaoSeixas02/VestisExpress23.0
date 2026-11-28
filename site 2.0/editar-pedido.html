@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Alterar Pedido | Vestis Express</title>
+
+    <link rel="stylesheet" href="style.css">
+    <!-- Tema escuro: ligado/desligado por js/tema.js (propriedade "disabled"). -->
+    <link rel="stylesheet" href="tema-escuro.css" id="tema-escuro-css">
+    <!-- SEM defer: aplica o tema salvo antes da página ser pintada (evita flash). -->
+    <script src="js/tema.js"></script>
+    <script src="js/site.js" defer></script>
+    <script src="js/menu.js" defer></script>
+    <script src="js/notificacoes.js" defer></script>
+    <script src="js/validacoes.js" defer></script>
+    <script src="js/api-pedidos.js" defer></script>
+    <script src="js/editar-pedido.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Estrutura principal da área empresarial -->
+    <div class="dashboard-container">
+
+        <!-- Menu lateral padronizado -->
+        <aside class="menu-lateral">
+
+            <div class="menu-logo">
+                <img class="menu-logo-img" src="assets/LOGO_VestisExpress.png" alt="Vestis Express" width="287" height="266">
+                <p>Moda, conexão e agilidade.</p>
+            </div>
+
+            <!-- Navegação principal -->
+            <nav class="menu-navegacao" aria-label="Menu principal">
+
+                <p class="menu-titulo">MENU PRINCIPAL</p>
+
+                <a href="dashboard.html" class="menu-link">
+                    Dashboard
+                </a>
+
+                <a href="pedidos.html" class="menu-link">
+                    Pedidos
+                </a>
+
+                <a href="novo-pedido.html" class="menu-link">
+                    Novo pedido
+                </a>
+
+                <a href="lojas.html" class="menu-link">
+                    Lojas
+                </a>
+
+                <a href="historico.html" class="menu-link">
+                    Histórico
+                </a>
+
+                <a href="perfil.html" class="menu-link">
+                    Meu perfil
+                </a>
+
+                <a href="premium-page.html" class="menu-link">
+                    Premium Time!
+                </a>
+
+            </nav>
+
+            <!-- Área inferior do menu -->
+            <div class="menu-rodape">
+                <a href="login.html" class="menu-link">
+                    Sair
+                </a>
+            </div>
+
+        </aside>
+
+        <!-- Conteúdo principal -->
+        <main class="dashboard-conteudo">
+
+            <!-- Cabeçalho padronizado -->
+            <header class="dashboard-cabecalho">
+
+                <div class="cabecalho-titulo">
+
+                    <p class="texto-apresentacao">
+                        Vestis Express / Pedidos / Alterar pedido
+                    </p>
+
+                    <h1>Alterar pedido</h1>
+
+                    <p>
+                        Atualize os dados do pedido. As alterações serão registradas automaticamente no histórico.
+                    </p>
+
+                </div>
+
+                <div class="cabecalho-acoes">
+
+                    <a href="pedidos.html" class="btn btn-secundario">
+                        Voltar para pedidos
+                    </a>
+
+                </div>
+
+            </header>
+
+            <p id="aviso-permissoes-pedido" class="aviso-integracao" role="status" hidden></p>
+
+            <!-- Formulário de cadastro -->
+            <section class="formulario-novo-pedido">
+
+                <form id="form-editar-pedido">
+
+                    <!-- Identificação do pedido -->
+                    <fieldset>
+
+                        <legend>Identificação do pedido</legend>
+
+                        <div class="campo-formulario">
+                            <label for="faction-id">Loja / FACTION vinculada</label>
+                            <select id="faction-id" name="faction-id" required>
+                                <option value="">Carregando lojas da conta...</option>
+                            </select>
+                            <small>O pedido será associado a uma das lojas vinculadas à sua conta.</small>
+                        </div>
+
+                        <div class="campo-formulario">
+                            <label for="data-pedido">Data do pedido</label>
+                            <input type="date" id="data-pedido" name="data-pedido" readonly>
+                            <small>A data original do pedido é preservada.</small>
+                        </div>
+
+                    </fieldset>
+
+                    <!-- Dados do cliente -->
+                    <fieldset>
+
+                        <legend>Dados do cliente</legend>
+
+                        <div class="campo-formulario">
+
+                            <label for="nome-cliente">
+                                Nome do cliente
+                            </label>
+
+                            <input
+                                type="text"
+                                id="nome-cliente"
+                                name="nome-cliente"
+                                placeholder="Ex.: Academia Alpha"
+                                maxlength="32"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="campo-formulario">
+
+                            <label for="nome-responsavel">
+                                Nome do responsável
+                            </label>
+
+                            <input
+                                type="text"
+                                id="nome-responsavel"
+                                name="nome-responsavel"
+                                placeholder="Preenchido pela conta conectada"
+                                readonly
+                            >
+
+                        </div>
+
+                        <p class="aviso-integracao">
+                            E-mail e telefone não fazem parte do contrato atual da API e, por isso, não são editáveis nesta tela.
+                        </p>
+
+                    </fieldset>
+
+                    <!-- Produtos e quantidades -->
+                    <fieldset>
+
+                        <legend>Produtos do pedido</legend>
+
+                        <div class="campo-formulario">
+                            <label for="nome-produto">Nome do produto / pedido</label>
+                            <input type="text" id="nome-produto" name="nome-produto" maxlength="64" required>
+                        </div>
+
+                        <div class="campo-formulario">
+                            <label for="descricao-produtos">Descrição dos produtos</label>
+                            <textarea id="descricao-produtos" name="descricao-produtos" rows="4" maxlength="128" required></textarea>
+                            <small>Máximo de 128 caracteres.</small>
+                        </div>
+
+                        <div class="campo-formulario">
+
+                            <label for="quantidade-produtos">
+                                Quantidade de peças
+                            </label>
+
+                            <input
+                                type="number"
+                                id="quantidade-produtos"
+                                name="quantidade-produtos"
+                                min="1"
+                                placeholder="Ex.: 50"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="campo-formulario">
+
+                            <label for="valor-pedido">
+                                Valor total do pedido (R$)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="valor-pedido"
+                                name="valor-pedido"
+                                min="0"
+                                step="0.01"
+                                placeholder="Ex.: 1500.00"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="campo-formulario">
+                            <label for="modelo-produto">Modelo (opcional)</label>
+                            <input type="text" id="modelo-produto" name="modelo-produto" maxlength="32">
+                        </div>
+
+                        <div class="campo-formulario">
+                            <label for="tecido-produto">Tecido (opcional)</label>
+                            <input type="text" id="tecido-produto" name="tecido-produto" maxlength="32">
+                        </div>
+
+                    </fieldset> 
+
+                    <fieldset>
+                        <legend>Status e produção</legend>
+                        <div class="campo-formulario">
+                            <label for="status-pedido-edicao">Status</label>
+                            <select id="status-pedido-edicao" name="status-pedido-edicao" required>
+                                <option value="NONE">Sem status</option>
+                                <option value="A FAZER">A fazer</option>
+                                <option value="EM PRODUÇÃO">Em produção</option>
+                                <option value="FINALIZADO">Finalizado</option>
+                                <option value="Com ocorrência">Com ocorrência</option>
+                                <option value="Em trânsito">Em trânsito</option>
+                                <option value="Entregue">Entregue</option>
+                            </select>
+                        </div>
+                        <div class="campo-formulario">
+                            <label for="processo-pedido-edicao">Etapa / processo</label>
+                            <select id="processo-pedido-edicao" name="processo-pedido-edicao" required>
+                                <option value="Corte">Corte</option>
+                                <option value="Costura">Costura</option>
+                                <option value="Pintura">Pintura</option>
+                                <option value="Acabamento">Acabamento</option>
+                                <option value="Concluido">Concluído</option>
+                                <option value="Entregue">Entregue</option>
+                            </select>
+                            <small>Status e etapa são campos independentes. Para contabilizar o pedido como concluído para o funcionário, use Status = Finalizado e Etapa = Entregue.</small>
+                        </div>
+                        <div class="campo-formulario">
+                            <label for="tempo-producao">Tempo estimado de produção (minutos)</label>
+                            <input type="number" id="tempo-producao" name="tempo-producao" min="0" step="1" required>
+                        </div>
+                    </fieldset>
+
+                    <!-- Previsão de entrega -->
+                    <fieldset>
+                        <legend>Previsão de entrega</legend>
+
+                        <div class="campo-formulario">
+                            <label for="previsao-entrega">Previsão de entrega</label>
+                            <input
+                                type="date"
+                                id="previsao-entrega"
+                                name="previsao-entrega"
+                            >
+                            <small>Campo opcional. A API registra a data estimada informada.</small>
+                        </div>
+                    </fieldset>
+
+                    <!-- Ações do formulário -->
+                    <div class="acoes-formulario">
+                        <button type="button" id="btn-excluir-pedido" class="btn btn-excluir">
+                            Deletar pedido
+                        </button>
+                        <a href="pedidos.html" class="btn btn-secundario">Cancelar</a>
+                        <button type="submit" class="btn btn-primario" id="btn-salvar-alteracoes">
+                            Alterar pedido
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <div class="modal-exclusao" id="modal-excluir-pedido" hidden>
+                <div class="modal-exclusao-cartao" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-exclusao" aria-describedby="texto-modal-exclusao">
+                    <h2 id="titulo-modal-exclusao">Excluir pedido</h2>
+                    <p id="texto-modal-exclusao">Deseja excluir permanentemente este pedido?</p>
+                    <div class="modal-exclusao-acoes">
+                        <button type="button" id="confirmar-exclusao-pedido" class="btn btn-excluir">Excluir</button>
+                        <button type="button" id="cancelar-exclusao-pedido" class="btn btn-secundario">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rodapé padronizado -->
+            <footer class="dashboard-rodape">
+
+                <p>
+                    &copy; 2026 Vestis Express.
+                    Todos os direitos reservados.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

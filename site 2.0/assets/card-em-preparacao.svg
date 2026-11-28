@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 430">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#F8FBFD"/><stop offset="1" stop-color="#EAF3F8"/></linearGradient>
+ <linearGradient id="ring" x2="1" y2="1"><stop stop-color="#9BD4F1"/><stop offset="1" stop-color="#2678D7"/></linearGradient>
+ <linearGradient id="top" x2="1" y2="1"><stop stop-color="#E7F4FC"/><stop offset="1" stop-color="#A8D0EA"/></linearGradient>
+ <linearGradient id="front" x2="1" y2="1"><stop stop-color="#73B3DF"/><stop offset="1" stop-color="#286DA8"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#27516B" flood-opacity=".2"/></filter>
+</defs>
+<rect width="700" height="430" rx="28" fill="url(#bg)"/>
+<circle cx="585" cy="215" r="145" fill="none" stroke="#DCEAF2" stroke-width="22"/>
+<circle cx="585" cy="215" r="145" fill="none" stroke="url(#ring)" stroke-width="22" stroke-linecap="round" stroke-dasharray="570 345" transform="rotate(-105 585 215)"/>
+<circle cx="585" cy="215" r="111" fill="none" stroke="#D4E6F0" stroke-width="10" stroke-dasharray="145 553" stroke-linecap="round" transform="rotate(25 585 215)"/>
+<g transform="translate(520 155)" filter="url(#shadow)" stroke="#4B83A9" stroke-width="3" stroke-linejoin="round">
+ <path d="M0 39 64 7l68 32-67 35Z" fill="url(#top)"/>
+ <path d="M0 39l65 35v76L0 115Z" fill="url(#front)"/>
+ <path d="M65 74l67-35v76l-67 35Z" fill="#397FAF"/>
+ <path d="M31 23 98 57" stroke="#EAF7FF" stroke-width="10"/>
+</g>
+<circle cx="585" cy="215" r="7" fill="#fff" opacity=".95"/>
+</svg>

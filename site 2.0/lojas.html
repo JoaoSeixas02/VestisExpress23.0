@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lojas | Vestis Express</title>
+
+    <link rel="stylesheet" href="style.css">
+    <!-- Tema escuro: ligado/desligado por js/tema.js (propriedade "disabled"). -->
+    <link rel="stylesheet" href="tema-escuro.css" id="tema-escuro-css">
+    <!-- SEM defer: aplica o tema salvo antes da página ser pintada (evita flash). -->
+    <script src="js/tema.js"></script>
+    <script src="js/site.js" defer></script>
+    <script src="js/menu.js" defer></script>
+    <script src="js/notificacoes.js" defer></script>
+    <script src="js/validacoes.js" defer></script>
+    <script src="js/api-pedidos.js" defer></script>
+    <script src="js/lojas.js" defer></script>
+</head>
+
+<body class="pagina-lojas">
+
+    <!-- =========================================
+         ESTRUTURA PRINCIPAL
+    ========================================== -->
+
+    <div class="dashboard-container">
+
+        <!-- MENU LATERAL -->
+
+        <aside class="menu-lateral">
+
+            <div class="menu-logo">
+                <img class="menu-logo-img" src="assets/LOGO_VestisExpress.png" alt="Vestis Express" width="287" height="266">
+                <p>Moda, conexão e agilidade.</p>
+            </div>
+
+            <nav class="menu-navegacao">
+
+                <p class="menu-titulo">MENU PRINCIPAL</p>
+
+                <a href="dashboard.html" class="menu-link">
+                    Dashboard
+                </a>
+
+                <a href="pedidos.html" class="menu-link">
+                    Pedidos
+                </a>
+
+                <a href="novo-pedido.html" class="menu-link">
+                    Novo pedido
+                </a>
+
+                <a
+                    href="lojas.html"
+                    class="menu-link ativo"
+                    aria-current="page"
+                >
+                    Lojas
+                </a>
+
+                <a href="historico.html" class="menu-link">
+                    Histórico
+                </a>
+
+                <a href="perfil.html" class="menu-link">
+                    Meu perfil
+                </a>
+
+                <a href="premium-page.html" class="menu-link">
+                    Premium Time!
+                </a>
+
+                <div class="menu-rodape">
+                    <a href="login.html" class="menu-link">
+                        Sair
+                    </a>
+                </div>
+
+            </nav>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+
+        <main class="dashboard-conteudo">
+
+            <!-- CABEÇALHO -->
+
+            <header class="dashboard-cabecalho">
+
+                <div class="cabecalho-titulo">
+
+                    <p class="texto-apresentacao">
+                        Vestis Express / Lojas
+                    </p>
+
+                    <h1>Lojas parceiras</h1>
+
+                    <p class="texto-apresentacao">
+                        Consulte e organize as lojas atendidas pela plataforma
+                        e as equipes que fazem parte de cada uma.
+                    </p>
+
+                </div>
+
+                <div class="cabecalho-acoes">
+
+                    <a
+                        href="#formulario-nova-loja"
+                        class="btn btn-primario"
+                    >
+                        + Cadastrar loja
+                    </a>
+                    <a
+                        href="#convidar-funcionario"
+                        class="btn btn-secundario"
+                    >
+                        + Convidar funcionário
+                    </a>
+
+                </div>
+
+            </header>
+
+            <!-- =========================================
+                 INDICADORES DE LOJAS
+            ========================================== -->
+
+            <section
+                class="dashboard-indicadores lojas-indicadores"
+                aria-label="Indicadores de lojas"
+            >
+
+                <article class="indicador loja-indicador loja-total"><span class="loja-indicador-icone">▦</span><div><h2>Total de lojas</h2><p>0</p><small>Lojas vinculadas à sua conta</small></div><span class="loja-indicador-detalhe">+ 4 neste semestre</span></article>
+
+                <article class="indicador loja-indicador loja-ativas"><span class="loja-indicador-icone">✓</span><div><h2>Lojas ativas</h2><p>0</p><small>Operando normalmente</small></div><span class="loja-indicador-detalhe">87,5% da rede</span></article>
+
+                <article class="indicador loja-indicador loja-pendentes"><span class="loja-indicador-icone">◷</span><div><h2>Cadastros pendentes</h2><p>0</p><small>Aguardando análise da equipe</small></div><a class="loja-indicador-detalhe" href="#lista-lojas">Ver cadastros pendentes →</a></article>
+
+            </section>
+
+            <!-- =========================================
+                 BUSCA E LISTAGEM DE LOJAS
+            ========================================== -->
+
+            <section class="dashboard-pedidos" id="secao-lista-lojas">
+
+                <div class="secao-titulo">
+
+                    <h2>Lista de lojas</h2>
+
+                    <p>
+                        Consulte as lojas e seus respectivos contatos.
+                    </p>
+
+                </div>
+
+                <!-- Busca visual: funcionalidade será implementada em JS -->
+
+                <form id="form-busca-lojas">
+
+                    <div class="campo-formulario">
+
+                        <label for="buscar-loja">
+                            Buscar loja
+                        </label>
+
+                        <input
+                            type="search"
+                            id="buscar-loja"
+                            name="buscar-loja"
+                            placeholder="Digite o nome da loja ou cidade"
+                        >
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        id="btn-buscar-loja"
+                    >
+                        Buscar
+                    </button>
+
+                </form>
+
+                <!-- TABELA DE LOJAS -->
+
+                <div class="tabela-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th scope="col">Código</th>
+                                <th scope="col">Nome da loja</th>
+                                <th scope="col">Responsável</th>
+                                <th scope="col">Contato</th>
+                                <th scope="col">Cidade</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Ação</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="lista-lojas">
+                            <tr><td colspan="7">Carregando lojas vinculadas à conta...</td></tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- Mensagem exibida futuramente pela busca em JavaScript -->
+
+                <p id="mensagem-sem-lojas" hidden>
+                    Nenhuma loja encontrada.
+                </p>
+
+            </section>
+
+            <!-- =========================================
+                 FUNCIONÁRIOS DA LOJA
+            ========================================== -->
+            <section class="dashboard-pedidos funcionarios-loja" id="funcionarios-loja" hidden>
+                <div class="secao-titulo">
+                    <h2>Funcionários da loja</h2>
+                    <p>
+                        O responsável pela loja consulta a equipe, ajusta o nível de
+                        acesso e acompanha os pedidos e os valores correspondentes.
+                    </p>
+                </div>
+
+                <div class="funcionarios-filtro">
+                    <div class="campo-formulario">
+                        <label for="loja-funcionarios">Loja</label>
+                        <select id="loja-funcionarios" name="loja-funcionarios"></select>
+                    </div>
+                </div>
+
+                <div class="tabela-container">
+                    <table class="tabela-funcionarios">
+                        <thead>
+                            <tr>
+                                <th scope="col">Funcionário</th>
+                                <th scope="col">Nível de acesso</th>
+                                <th scope="col">Pedidos sob responsabilidade</th>
+                                <th scope="col">Salário (R$)</th>
+                                <th scope="col">Pedidos concluídos (R$)</th>
+                                <th scope="col">A pagar (R$)</th>
+                                <th scope="col">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lista-funcionarios"></tbody>
+                    </table>
+                </div>
+
+                <p id="mensagem-sem-funcionarios" hidden>
+                    Nenhum funcionário vinculado a esta loja.
+                </p>
+
+                <p class="funcionarios-nota">
+                    Pedidos concluídos considera somente pedidos da loja com
+                    status FINALIZADO, processo Entregue e responsabilidade deste funcionário.
+                    O valor a pagar soma esse total ao salário-base.
+                </p>
+            </section>
+
+            <!-- =========================================
+                 CONVITE DE FUNCIONÁRIO
+            ========================================== -->
+            <section class="formulario-nova-loja" id="convidar-funcionario" hidden>
+                <h2>Convidar funcionário</h2>
+                <p>
+                    Convide outro usuário (conta) para fazer parte de uma loja
+                    e defina o nível de acesso. O convite será registrado na API
+                    e aparecerá na Dashboard da conta convidada.
+                </p>
+                <form id="form-convidar-funcionario">
+                    <fieldset>
+                        <legend>Dados do convite</legend>
+
+                        <div class="campo-formulario">
+                            <label for="loja-convite">Loja</label>
+                            <select id="loja-convite" name="loja-convite" required></select>
+                        </div>
+
+                        <div class="campo-formulario">
+                            <label for="email-convite">E-mail da conta</label>
+                            <input
+                                type="email"
+                                id="email-convite"
+                                name="email-convite"
+                                placeholder="funcionario@exemplo.com"
+                                required
+                            >
+                        </div>
+
+                        <div class="campo-formulario">
+                            <label for="acesso-convite">Nível de acesso na loja</label>
+                            <select id="acesso-convite" name="acc_code">
+                            <option value="GREEN" selected>GREEN</option>
+                            <option value="YELLOW">YELLOW</option>
+                            <option value="RED">RED</option>
+                            </select>
+                        </div>
+
+                        <div class="campo-formulario">
+                            <label for="salario-convite">Salário (R$)</label>
+                            <input
+                                type="number"
+                                id="salario-convite"
+                                name="salario-convite"
+                                min="0"
+                                step="0.01"
+                                placeholder="0,00"
+                                required
+                            >
+                        </div>
+                    </fieldset>
+
+                    <div class="acoes-formulario">
+                        <button type="reset" class="btn btn-secundario">
+                            Limpar formulário
+                        </button>
+                        <button type="submit" class="btn btn-primario">
+                            Enviar convite
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- =========================================
+                 FORMULÁRIO DE CADASTRO DE LOJA
+            ========================================== -->
+
+            <section
+                class="formulario-nova-loja"
+                id="formulario-nova-loja"
+            >
+
+                <h2>Registrar loja</h2>
+
+                <p>
+                    Preencha os dados para adicionar uma loja real à sua conta.
+                    Depois de salva, ela poderá ser selecionada como origem de novos pedidos.
+                </p>
+
+                <form id="form-nova-loja">
+
+                    <fieldset>
+
+                        <legend>Dados da loja</legend>
+
+                        <!-- Nome da loja -->
+
+                        <div class="campo-formulario">
+
+                            <label for="nome-nova-loja">
+                                Nome da loja
+                            </label>
+
+                            <input
+                                type="text"
+                                id="nome-nova-loja"
+                                name="nome-nova-loja"
+                                placeholder="Nome comercial da loja"
+                                required
+                            >
+
+                        </div>
+
+                        <!-- CNPJ -->
+
+                        <div class="campo-formulario">
+
+                            <label for="cnpj-loja">
+                                CNPJ (opcional no protótipo)
+                            </label>
+
+                            <input
+                                type="text"
+                                id="cnpj-loja"
+                                name="cnpj-loja"
+                                placeholder="00.000.000/0000-00"
+                            >
+
+                        </div>
+
+                        <!-- Responsável -->
+
+                        <div class="campo-formulario">
+
+                            <label for="responsavel-loja">
+                                Nome do responsável
+                            </label>
+
+                            <input
+                                type="text"
+                                id="responsavel-loja"
+                                name="responsavel-loja"
+                                placeholder="Nome do responsável"
+                                required
+                            >
+
+                        </div>
+
+                        <!-- E-mail -->
+
+                        <div class="campo-formulario">
+
+                            <label for="email-loja">
+                                E-mail
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email-loja"
+                                name="email-loja"
+                                placeholder="loja@exemplo.com"
+                                required
+                            >
+
+                        </div>
+
+                        <!-- Telefone -->
+
+                        <div class="campo-formulario">
+
+                            <label for="telefone-loja">
+                                Telefone
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="telefone-loja"
+                                name="telefone-loja"
+                                placeholder="(00) 00000-0000"
+                            >
+
+                        </div>
+
+                        <!-- Cidade -->
+
+                        <div class="campo-formulario">
+
+                            <label for="cidade-loja">
+                                Cidade
+                            </label>
+
+                            <input
+                                type="text"
+                                id="cidade-loja"
+                                name="cidade-loja"
+                                placeholder="Cidade da loja"
+                                required
+                            >
+
+                        </div>
+
+                        <!-- Endereço -->
+
+                        <div class="campo-formulario">
+
+                            <label for="endereco-loja">
+                                Endereço
+                            </label>
+
+                            <input
+                                type="text"
+                                id="endereco-loja"
+                                name="endereco-loja"
+                                placeholder="Rua, número e bairro"
+                            >
+
+                        </div>
+
+                    </fieldset>
+
+                    <!-- AÇÕES DO FORMULÁRIO -->
+
+                    <div class="acoes-formulario">
+
+                        <button type="reset" class="btn btn-secundario">
+                            Limpar formulário
+                        </button>
+
+                        <button type="submit" class="btn btn-primario">
+                            Cadastrar loja
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- =========================================
+                 RODAPÉ
+            ========================================== -->
+
+            <footer class="dashboard-rodape">
+
+                <p>
+                    &copy; 2026 Vestis Express.
+                    Todos os direitos reservados.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

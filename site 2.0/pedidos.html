@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pedidos | Vestis Express</title>
+
+    <link rel="stylesheet" href="style.css">
+    <!-- Tema escuro: ligado/desligado por js/tema.js (propriedade "disabled"). -->
+    <link rel="stylesheet" href="tema-escuro.css" id="tema-escuro-css">
+    <!-- SEM defer: aplica o tema salvo antes da página ser pintada (evita flash). -->
+    <script src="js/tema.js"></script>
+    <script src="js/site.js" defer></script>
+    <script src="js/menu.js" defer></script>
+    <script src="js/notificacoes.js" defer></script>
+    <script src="js/validacoes.js" defer></script>
+    <script src="js/api-pedidos.js" defer></script>
+    <script src="js/pedidos.js" defer></script>
+</head>
+
+<body class="pagina-pedidos">
+
+    <!-- =========================================
+         ESTRUTURA PRINCIPAL
+    ========================================== -->
+
+    <div class="dashboard-container">
+
+        <!-- MENU LATERAL -->
+
+        <aside class="menu-lateral">
+
+            <!-- Identidade visual da marca -->
+
+            <div class="menu-logo">
+                <img class="menu-logo-img" src="assets/LOGO_VestisExpress.png" alt="Vestis Express" width="287" height="266">
+                <p>Moda, conexão e agilidade.</p>
+            </div>
+
+            <!-- Navegação entre as páginas -->
+
+            <nav class="menu-navegacao">
+
+                <p class="menu-titulo">MENU PRINCIPAL</p>
+
+                <a href="dashboard.html" class="menu-link">
+                    Dashboard
+                </a>
+
+                <a
+                    href="pedidos.html"
+                    class="menu-link ativo"
+                    aria-current="page"
+                >
+                    Pedidos
+                </a>
+
+                <a href="novo-pedido.html" class="menu-link">
+                    Novo pedido
+                </a>
+
+                <a href="lojas.html" class="menu-link">
+                    Lojas
+                </a>
+
+                <a href="historico.html" class="menu-link">
+                    Histórico
+                </a>
+
+                <a href="perfil.html" class="menu-link">
+                    Meu perfil
+                </a>
+
+                <a href="premium-page.html" class="menu-link">
+                    Premium Time!
+                </a>
+
+                <!-- Ação de saída -->
+
+                <div class="menu-rodape">
+
+                    <a href="login.html" class="menu-link">
+                        Sair
+                    </a>
+
+                </div>
+
+            </nav>
+
+        </aside>
+
+        <!-- =========================================
+             CONTEÚDO PRINCIPAL
+        ========================================== -->
+
+        <main class="dashboard-conteudo">
+
+            <!-- CABEÇALHO -->
+
+            <header class="dashboard-cabecalho">
+
+                <div class="cabecalho-titulo">
+
+                    <p class="texto-apresentacao">
+                        Vestis Express / Gerenciamento logístico
+                    </p>
+
+                    <h1>Pedidos</h1>
+
+                    <p>
+                        Consulte os pedidos das lojas vinculadas à sua conta.
+                    </p>
+
+                </div>
+
+                <!-- Atalho para cadastrar um pedido -->
+
+                <div class="cabecalho-acoes">
+
+                    <a
+                        href="novo-pedido.html"
+                        class="btn btn-primario"
+                    >
+                        + Novo pedido
+                    </a>
+
+                </div>
+
+            </header>
+
+            <!-- =========================================
+                 INDICADORES DOS PEDIDOS
+            ========================================== -->
+
+            <section
+                class="dashboard-indicadores"
+                aria-label="Resumo dos pedidos"
+            >
+
+                <h2>Resumo dos pedidos</h2>
+
+                <div class="indicadores-lista">
+
+                    <!-- Total de pedidos -->
+
+                    <article class="indicador-card card-total">
+
+                        <p>Total de pedidos</p>
+
+                        <strong id="indicador-total">0</strong>
+
+                        <span>Pedidos cadastrados</span>
+
+                    </article>
+
+                    <!-- Pedidos em preparação -->
+
+                    <article class="indicador-card card-preparacao">
+
+                        <p>Em preparação</p>
+
+                        <strong id="indicador-preparacao">0</strong>
+
+                        <span>Pedidos a fazer ou em produção</span>
+
+                    </article>
+
+                    <!-- Pedidos em trânsito -->
+
+                    <article class="indicador-card card-transito">
+
+                        <p>Em trânsito</p>
+
+                        <strong id="indicador-transito">0</strong>
+
+                        <span>Em processo de entrega</span>
+
+                    </article>
+
+                    <!-- Pedidos com ocorrência -->
+
+                    <article class="indicador-card card-ocorrencia">
+
+                        <p>Com ocorrência</p>
+
+                        <strong id="indicador-ocorrencias">—</strong>
+
+                        <span>Pedidos com prazo vencido, marcados automaticamente</span>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- =========================================
+                 LISTAGEM E FILTROS
+            ========================================== -->
+
+            <section class="dashboard-pedidos">
+
+                <!-- Título da listagem -->
+
+                <div class="secao-cabecalho">
+
+                    <div>
+
+                        <h2>Lista de pedidos</h2>
+
+                        <p>
+                            Pesquise e filtre os pedidos cadastrados.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- BUSCA DE PEDIDOS -->
+
+                <div class="busca-pedidos">
+
+                    <label for="buscar-pedido">
+                        Buscar pedido
+                    </label>
+
+                    <div class="busca-pedidos-campo">
+
+                        <input
+                            type="search"
+                            id="buscar-pedido"
+                            name="buscar-pedido"
+                            placeholder="Digite o ID ou nome do cliente..."
+                            aria-label="Buscar pedido por código ou nome do cliente"
+                        >
+
+                        <button
+                            type="button"
+                            id="btn-buscar-pedido"
+                        >
+                            Buscar
+                        </button>
+
+                    </div>
+
+                    <p class="busca-descricao">
+                        Pesquise pelo ID do pedido, cliente, produto ou loja.
+                    </p>
+
+                </div>
+
+                <!-- FILTRO POR STATUS -->
+
+                <div class="filtros-pedidos">
+
+                    <label for="filtro-status">
+                        Filtrar por status:
+                    </label>
+
+                    <select id="filtro-status" name="status">
+
+                        <option value="todos">
+                            Todos os pedidos
+                        </option>
+
+                        <option value="sem-status">Sem status</option>
+                        <option value="a-fazer">A fazer</option>
+                        <option value="em-producao">Em produção</option>
+                        <option value="finalizado">Finalizado</option>
+                        <option value="com-ocorrencia">Com ocorrência</option>
+                        <option value="em-transito">Em trânsito</option>
+                        <option value="entregue">Entregue</option>
+
+                    </select>
+
+                </div>
+
+                <!-- =========================================
+                     TABELA DE PEDIDOS
+                ========================================== -->
+
+                <div class="tabela-container">
+
+                    <table class="tabela-pedidos">
+
+                        <thead>
+
+                            <tr>
+                                <th scope="col">Nº do pedido</th>
+                                <th scope="col">Responsável</th>
+                                <th scope="col">Cliente</th>
+                                <th scope="col">Produto / modelo</th>
+                                <th scope="col">Tecido</th>
+                                <th scope="col">Data do pedido</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Processo</th>
+                                <th scope="col">Previsão de entrega</th>
+                                <th scope="col">Ação</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="lista-pedidos" aria-live="polite"></tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- Mensagem para buscas sem resultados -->
+
+                <p id="mensagem-sem-resultados" hidden role="status">
+                    Carregando pedidos das lojas vinculadas à sua conta...
+                </p>
+
+            </section>
+
+            <!-- =========================================
+                 ATALHO PARA O HISTÓRICO
+            ========================================== -->
+
+            <section class="dashboard-atualizacoes">
+
+                <div class="secao-cabecalho">
+
+                    <div>
+
+                        <h2>Histórico de movimentações</h2>
+
+                        <p>
+                            Consulte os registros das etapas dos pedidos.
+                        </p>
+
+                    </div>
+
+                    <a
+                        href="historico.html"
+                        class="link-ver-todos"
+                    >
+                        Ver histórico
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- =========================================
+                 RODAPÉ
+            ========================================== -->
+
+            <footer class="dashboard-rodape">
+
+                <p>
+                    Vestis Express © 2026 —
+                    Painel de acompanhamento logístico.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

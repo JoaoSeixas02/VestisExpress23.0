@@ -1,0 +1,863 @@
+/* =========================================================================
+   VESTIS EXPRESS — TEMA ESCURO
+   Arquivo: tema-escuro.css
+
+   RESPONSABILIDADE
+   Camada de personalização cromática sobre o style.css. Aqui ficam SÓ
+   cores (fundos, textos, bordas, sombras, estados). Estrutura, layout,
+   tipografia, espaçamentos e responsividade continuam no style.css.
+
+   COMO É ATIVADO
+   O <link id="tema-escuro-css"> existe em todas as páginas e é ligado /
+   desligado por js/tema.js (propriedade "disabled"). Quando ligado, o
+   script também põe data-theme="dark" no <html>. Todas as regras abaixo
+   usam o prefixo  html[data-theme="dark"]  — ele dá a especificidade
+   necessária para vencer o style.css sem espalhar !important.
+   (!important só aparece onde o style.css já usa !important: cartões
+   de indicadores do Dashboard/Pedidos.)
+
+   PALETA (azul-noite, não preto puro)
+     fundo da página ....... #141C26
+     superfícies/cards ..... #1B2633  /  #223042 (campos, cabeçalhos)
+     bordas ................ #2D3E52
+     texto ................. #E6EDF4  /  suave #A9BACA
+     destaque .............. #7CC4F0
+     sidebar ............... azul profundo #0F2D4A → #0A2038
+   ========================================================================= */
+
+/* ---------- 1. Variáveis (o style.css já usa várias delas) ---------- */
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --d-fundo: #141C26;
+    --d-superficie: #1B2633;
+    --d-superficie-2: #223042;
+    --d-superficie-3: #2A3A4F;
+    --d-borda: #2D3E52;
+    --d-borda-forte: #3E546C;
+    --d-texto: #E6EDF4;
+    --d-texto-suave: #A9BACA;
+    --d-texto-mudo: #8DA0B3;
+    --d-destaque: #7CC4F0;
+    --d-destaque-forte: #4CA7E5;
+    --d-erro: #FF8F88;
+    --d-erro-fundo: #3A2328;
+    --d-sucesso: #7FD6A0;
+    --d-sucesso-fundo: #1D3329;
+    --d-alerta: #F2C875;
+    --d-alerta-fundo: #3A3020;
+    --d-info: #8FCFF5;
+    --d-info-fundo: #1B3247;
+
+    /* Variáveis do style.css remapeadas para o tema escuro */
+    --cor-fundo: var(--d-fundo);
+    --cor-creme: var(--d-fundo);
+    --cor-creme-claro: var(--d-fundo);
+    --cor-superficie: var(--d-superficie);
+    --cor-borda: var(--d-borda);
+    --cor-texto: var(--d-texto);
+    --cor-texto-suave: var(--d-texto-suave);
+    --cor-sucesso: var(--d-sucesso);
+    --cor-sucesso-fundo: var(--d-sucesso-fundo);
+    --cor-alerta: var(--d-alerta);
+    --cor-alerta-fundo: var(--d-alerta-fundo);
+    --cor-erro: var(--d-erro);
+    --cor-erro-escura: var(--d-erro);
+    --cor-erro-fundo: var(--d-erro-fundo);
+    --cor-info: var(--d-info);
+    --cor-info-fundo: var(--d-info-fundo);
+    --sombra-suave: 0 3px 12px rgba(0, 0, 0, 0.28);
+    --sombra-card: 0 8px 24px rgba(0, 0, 0, 0.32);
+    --sombra-destaque: 0 10px 28px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- 2. Base ---------- */
+html[data-theme="dark"],
+html[data-theme="dark"] body,
+html[data-theme="dark"] .dashboard-container,
+html[data-theme="dark"] .dashboard-conteudo {
+    background: var(--d-fundo);
+    color: var(--d-texto);
+}
+
+/* :where() zera a especificidade do prefixo: qualquer classe do style.css (botões etc.) continua vencendo. */
+:where(html[data-theme="dark"]) a { color: var(--d-destaque); }
+html[data-theme="dark"] ::placeholder { color: var(--d-texto-mudo); opacity: 1; }
+html[data-theme="dark"] ::selection { background: #2F5F86; color: #fff; }
+html[data-theme="dark"] hr { border-color: var(--d-borda); }
+
+/* ---------- 3. Cores fixas do style.css, remapeadas para o tema escuro ----------
+   O style.css usa cores fixas (hex) além das variáveis. Esta seção reaplica,
+   com os tokens escuros, cada componente que define fundo claro, texto escuro
+   ou borda clara no tema claro. Ao criar um componente novo no style.css com
+   cor fixa, acrescente a contraparte aqui (ou use as variáveis --cor-*).
+   As seções seguintes (4+) ajustam casos especiais e vêm DEPOIS de propósito. */
+
+/* ----- Fundos (superfícies, painéis, chips, campos) ----- */
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .indicador,
+html[data-theme="dark"] .tabela-container,
+html[data-theme="dark"] .usuario-info,
+html[data-theme="dark"] .link-ver-todos,
+html[data-theme="dark"] .link-ver-todos:hover,
+html[data-theme="dark"] .busca-pedidos,
+html[data-theme="dark"] .dashboard-pedidos tbody tr:hover,
+html[data-theme="dark"] .atualizacao-item:hover,
+html[data-theme="dark"] .pedido-status-atual,
+html[data-theme="dark"] .pedido-linha-tempo,
+html[data-theme="dark"] .pedido-informacoes > div,
+html[data-theme="dark"] .pedido-historico,
+html[data-theme="dark"] .pedido-ocorrencias,
+html[data-theme="dark"] .formulario-novo-pedido,
+html[data-theme="dark"] .formulario-novo-pedido fieldset,
+html[data-theme="dark"] .formulario-novo-pedido input,
+html[data-theme="dark"] .formulario-novo-pedido select,
+html[data-theme="dark"] .formulario-novo-pedido textarea,
+html[data-theme="dark"] .acoes-formulario .btn-secundario,
+html[data-theme="dark"] #form-busca-lojas,
+html[data-theme="dark"] #form-busca-lojas input,
+html[data-theme="dark"] .tabela-container tbody tr:nth-child(even),
+html[data-theme="dark"] #mensagem-sem-lojas,
+html[data-theme="dark"] .formulario-nova-loja,
+html[data-theme="dark"] .formulario-nova-loja input,
+html[data-theme="dark"] .formulario-nova-loja input:focus,
+html[data-theme="dark"] .formulario-nova-loja .acoes-formulario button[type="reset"],
+html[data-theme="dark"] .historico-consulta,
+html[data-theme="dark"] #form-busca-historico input,
+html[data-theme="dark"] #form-busca-historico select,
+html[data-theme="dark"] .historico-registros .tabela-container,
+html[data-theme="dark"] #mensagem-sem-historico,
+html[data-theme="dark"] .historico-atualizacoes,
+html[data-theme="dark"] .perfil-dados,
+html[data-theme="dark"] .perfil-seguranca,
+html[data-theme="dark"] .perfil-grade-campos .campo-formulario input,
+html[data-theme="dark"] .perfil-grade-campos .campo-formulario select,
+html[data-theme="dark"] .inicio-cabecalho,
+html[data-theme="dark"] .inicio-rodape,
+html[data-theme="dark"] .pagina-login-cliente .beneficio > span,
+html[data-theme="dark"] .pagina-login-cliente .login-card,
+html[data-theme="dark"] .pagina-login-cliente #form-login-cliente .campo input,
+html[data-theme="dark"] .pagina-login-cliente #form-cadastro-cliente .campo input,
+html[data-theme="dark"] .inicio-novidade,
+html[data-theme="dark"] .funcionarios-filtro,
+html[data-theme="dark"] .funcionario-salario,
+html[data-theme="dark"] .formulario-nova-loja select,
+html[data-theme="dark"] .pagina-pedidos .dashboard-cabecalho,
+html[data-theme="dark"] .pagina-historico .historico-indicadores .indicador,
+html[data-theme="dark"] .pagina-lojas .dashboard-indicadores .indicador,
+html[data-theme="dark"] .pagina-pedidos .dashboard-pedidos,
+html[data-theme="dark"] .pagina-inicial .inicio-cabecalho,
+html[data-theme="dark"] .pagina-inicial .inicio-selo,
+html[data-theme="dark"] .pagina-inicial .inicio-flutuante,
+html[data-theme="dark"] .pagina-inicial .inicio-beneficio,
+html[data-theme="dark"] .pagina-inicial .inicio-novidades,
+html[data-theme="dark"] .pagina-inicial .inicio-novidade,
+html[data-theme="dark"] .data-hoje,
+html[data-theme="dark"] .indicador-card.card-ocorrencia,
+html[data-theme="dark"] .painel-resumo,
+html[data-theme="dark"] .painel-status,
+html[data-theme="dark"] .grafico-rosca::before,
+html[data-theme="dark"] .dashboard-pedidos,
+html[data-theme="dark"] .dashboard-atualizacoes,
+html[data-theme="dark"] .lojas-indicadores .loja-indicador,
+html[data-theme="dark"] .historico-indicadores .historico-card {
+    background-color: var(--d-superficie);
+}
+html[data-theme="dark"] input:disabled,
+html[data-theme="dark"] select:disabled,
+html[data-theme="dark"] textarea:disabled,
+html[data-theme="dark"] .indicador:nth-child(4n + 3)::before,
+html[data-theme="dark"] .btn-secundario,
+html[data-theme="dark"] .linha-tempo > li.etapa-futura::before,
+html[data-theme="dark"] .tabela-container td a,
+html[data-theme="dark"] .formulario-nova-loja .acoes-formulario button[type="reset"]:hover,
+html[data-theme="dark"] .status-preparacao,
+html[data-theme="dark"] .perfil-avatar,
+html[data-theme="dark"] .btn-tabela-primario,
+html[data-theme="dark"] .pagina-inicial .inicio-etiqueta,
+html[data-theme="dark"] .pagina-inicial .inicio-confiança b,
+html[data-theme="dark"] .pagina-inicial .etapas-icone,
+html[data-theme="dark"] .pagina-inicial .beneficio-icone,
+html[data-theme="dark"] .pagina-inicial .inicio-rodape {
+    background-color: var(--d-superficie-2);
+}
+html[data-theme="dark"] .indicador::before,
+html[data-theme="dark"] tbody tr:hover,
+html[data-theme="dark"] .mensagem-erro,
+html[data-theme="dark"] .indicador-card,
+html[data-theme="dark"] .dashboard-pedidos td a,
+html[data-theme="dark"] .status.em-transito,
+html[data-theme="dark"] .status.em-preparacao,
+html[data-theme="dark"] .status.entregue,
+html[data-theme="dark"] .lista-atualizacoes::before,
+html[data-theme="dark"] .atualizacao-ponto,
+html[data-theme="dark"] .detalhes-identificacao,
+html[data-theme="dark"] .status-atual-detalhes,
+html[data-theme="dark"] .linha-tempo > li::before,
+html[data-theme="dark"] .linha-tempo > li.etapa-atual::before,
+html[data-theme="dark"] .pedido-informacoes,
+html[data-theme="dark"] .pedido-historico li,
+html[data-theme="dark"] .pedido-ocorrencias p,
+html[data-theme="dark"] .formulario-novo-pedido input[readonly],
+html[data-theme="dark"] .acoes-formulario .btn-secundario:hover,
+html[data-theme="dark"] .tabela-container tbody tr:hover,
+html[data-theme="dark"] .historico-registros tbody tr:hover,
+html[data-theme="dark"] .status-atualizacao,
+html[data-theme="dark"] .perfil-aviso-seguranca,
+html[data-theme="dark"] .tag-update,
+html[data-theme="dark"] .tag-novidade,
+html[data-theme="dark"] .tag-noticia,
+html[data-theme="dark"] .btn-tabela-perigo,
+html[data-theme="dark"] .indicador-card:nth-child(4)::before,
+html[data-theme="dark"] .pagina-pedidos .indicador-card,
+html[data-theme="dark"] .pagina-pedidos .filtros-pedidos,
+html[data-theme="dark"] .pagina-historico .dashboard-cabecalho,
+html[data-theme="dark"] .pagina-historico .historico-atualizacoes,
+html[data-theme="dark"] .indicador-card.card-preparacao,
+html[data-theme="dark"] .legenda-simbolo,
+html[data-theme="dark"] .tabela-pedidos th,
+html[data-theme="dark"] .tabela-container th,
+html[data-theme="dark"] .tabela-pedidos tbody tr:hover,
+html[data-theme="dark"] .loja-indicador-icone,
+html[data-theme="dark"] .loja-indicador-detalhe,
+html[data-theme="dark"] .historico-icone,
+html[data-theme="dark"] .historico-tag,
+html[data-theme="dark"] .pagina-dashboard .indicador-card {
+    background-color: var(--d-info-fundo);
+}
+html[data-theme="dark"] .status-ocorrencia,
+html[data-theme="dark"] .status.com-ocorrencia,
+html[data-theme="dark"] .pedido-ocorrencias .ocorrencia,
+html[data-theme="dark"] .legenda-simbolo.ocorrencia,
+html[data-theme="dark"] .historico-ocorrencias .historico-icone {
+    background-color: var(--d-erro-fundo);
+}
+html[data-theme="dark"] .status-entrega,
+html[data-theme="dark"] .legenda-simbolo.entregue,
+html[data-theme="dark"] .loja-ativas .loja-indicador-icone,
+html[data-theme="dark"] .loja-ativas .loja-indicador-detalhe,
+html[data-theme="dark"] .historico-recentes .historico-icone {
+    background-color: var(--d-sucesso-fundo);
+}
+html[data-theme="dark"] .status-criacao,
+html[data-theme="dark"] .loja-pendentes .loja-indicador-icone,
+html[data-theme="dark"] .loja-pendentes .loja-indicador-detalhe {
+    background-color: var(--d-alerta-fundo);
+}
+html[data-theme="dark"] .pagina-dashboard .indicadores-lista .indicador-card,
+html[data-theme="dark"] .pagina-pedidos .indicadores-lista .indicador-card {
+    background-color: var(--d-info-fundo) !important;
+}
+
+/* ----- Textos (títulos, parágrafos, rótulos, status) ----- */
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] h6,
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] .btn-secundario,
+html[data-theme="dark"] .btn-secundario:hover,
+html[data-theme="dark"] .usuario-info p,
+html[data-theme="dark"] .link-ver-todos:hover,
+html[data-theme="dark"] .indicador-card p,
+html[data-theme="dark"] .indicador-card strong,
+html[data-theme="dark"] .indicador-card span,
+html[data-theme="dark"] .busca-pedidos > label,
+html[data-theme="dark"] .dashboard-pedidos td:first-child,
+html[data-theme="dark"] .status.em-transito,
+html[data-theme="dark"] .atualizacao-info h3,
+html[data-theme="dark"] .detalhes-identificacao h2,
+html[data-theme="dark"] .detalhes-identificacao strong,
+html[data-theme="dark"] .pedido-status-atual h2,
+html[data-theme="dark"] .pedido-status-atual strong,
+html[data-theme="dark"] .pedido-linha-tempo > h2,
+html[data-theme="dark"] .linha-tempo > li.etapa-atual::before,
+html[data-theme="dark"] .linha-tempo > li h3,
+html[data-theme="dark"] .pedido-informacoes > h2,
+html[data-theme="dark"] .pedido-informacoes p,
+html[data-theme="dark"] .pedido-historico > h2,
+html[data-theme="dark"] .pedido-ocorrencias > h2,
+html[data-theme="dark"] .formulario-novo-pedido .campo-formulario label,
+html[data-theme="dark"] .formulario-novo-pedido input,
+html[data-theme="dark"] .formulario-novo-pedido select,
+html[data-theme="dark"] .formulario-novo-pedido textarea,
+html[data-theme="dark"] .acoes-formulario .btn-secundario:hover,
+html[data-theme="dark"] .dashboard-indicadores .indicador p,
+html[data-theme="dark"] .secao-titulo h2,
+html[data-theme="dark"] #form-busca-lojas label,
+html[data-theme="dark"] #form-busca-lojas input,
+html[data-theme="dark"] .formulario-nova-loja > h2,
+html[data-theme="dark"] .formulario-nova-loja label,
+html[data-theme="dark"] .formulario-nova-loja input,
+html[data-theme="dark"] .formulario-nova-loja .acoes-formulario button[type="reset"],
+html[data-theme="dark"] .historico-indicadores .indicador p,
+html[data-theme="dark"] .historico-consulta .secao-titulo h2,
+html[data-theme="dark"] #form-busca-historico .campo-formulario label,
+html[data-theme="dark"] #form-busca-historico input,
+html[data-theme="dark"] #form-busca-historico select,
+html[data-theme="dark"] .historico-registros .secao-titulo h2,
+html[data-theme="dark"] .historico-registros td,
+html[data-theme="dark"] .historico-registros td strong,
+html[data-theme="dark"] .status-atualizacao,
+html[data-theme="dark"] .status-preparacao,
+html[data-theme="dark"] .status-criacao,
+html[data-theme="dark"] .historico-link:hover,
+html[data-theme="dark"] .historico-atualizacoes .secao-titulo h2,
+html[data-theme="dark"] .historico-atualizacoes .atualizacao-info strong,
+html[data-theme="dark"] .perfil-secao-cabecalho h2,
+html[data-theme="dark"] .perfil-avatar,
+html[data-theme="dark"] .perfil-grupo legend,
+html[data-theme="dark"] .perfil-grade-campos .campo-formulario label,
+html[data-theme="dark"] .perfil-grade-campos .campo-formulario input,
+html[data-theme="dark"] .perfil-grade-campos .campo-formulario select,
+html[data-theme="dark"] .perfil-opcoes-notificacao .campo-checkbox label,
+html[data-theme="dark"] .perfil-opcoes-notificacao .campo-checkbox label strong,
+html[data-theme="dark"] .perfil-aviso-seguranca,
+html[data-theme="dark"] .pagina-inicial,
+html[data-theme="dark"] .inicio-marca,
+html[data-theme="dark"] .inicio-etiqueta,
+html[data-theme="dark"] .inicio-apresentacao h2,
+html[data-theme="dark"] .pagina-login-cliente,
+html[data-theme="dark"] .pagina-login-cliente .login-marca-link,
+html[data-theme="dark"] .pagina-login-cliente .login-apresentacao > h2,
+html[data-theme="dark"] .pagina-login-cliente .beneficio p,
+html[data-theme="dark"] .pagina-login-cliente .login-logo,
+html[data-theme="dark"] .pagina-login-cliente .login-titulo h2,
+html[data-theme="dark"] .pagina-login-cliente #form-login-cliente .campo label,
+html[data-theme="dark"] .pagina-login-cliente #form-cadastro-cliente .campo label,
+html[data-theme="dark"] .pagina-login-cliente #form-login-cliente .campo input,
+html[data-theme="dark"] .pagina-login-cliente #form-cadastro-cliente .campo input,
+html[data-theme="dark"] .pagina-login-cliente .login-voltar a:hover,
+html[data-theme="dark"] .inicio-novidades-cabecalho h3,
+html[data-theme="dark"] .inicio-novidade h4,
+html[data-theme="dark"] .tag-update,
+html[data-theme="dark"] .funcionarios-filtro label,
+html[data-theme="dark"] .funcionario-salario,
+html[data-theme="dark"] .btn-tabela-primario,
+html[data-theme="dark"] .formulario-nova-loja select,
+html[data-theme="dark"] .pagina-pedidos .dashboard-cabecalho h1,
+html[data-theme="dark"] .pagina-pedidos .indicador-card p,
+html[data-theme="dark"] .pagina-pedidos .indicador-card strong,
+html[data-theme="dark"] .pagina-historico .dashboard-cabecalho h1,
+html[data-theme="dark"] .pagina-lojas .dashboard-cabecalho h1,
+html[data-theme="dark"] .pagina-pedidos .dashboard-indicadores > h2,
+html[data-theme="dark"] .pagina-inicial .inicio-apresentacao h2,
+html[data-theme="dark"] .pagina-inicial .inicio-flutuante strong,
+html[data-theme="dark"] .pagina-inicial .inicio-beneficio h3,
+html[data-theme="dark"] .pagina-inicial .inicio-novidades-cabecalho h3,
+html[data-theme="dark"] .cabecalho-titulo h1,
+html[data-theme="dark"] .data-hoje>span,
+html[data-theme="dark"] .data-hoje strong,
+html[data-theme="dark"] .dashboard-indicadores>h2,
+html[data-theme="dark"] .indicador-card>p,
+html[data-theme="dark"] .indicador-card>strong,
+html[data-theme="dark"] .painel-titulo h2,
+html[data-theme="dark"] .grafico-rosca strong,
+html[data-theme="dark"] .status-legenda strong,
+html[data-theme="dark"] .secao-cabecalho h2,
+html[data-theme="dark"] .loja-indicador p,
+html[data-theme="dark"] .historico-card p,
+html[data-theme="dark"] .pagina-dashboard .indicador-card>p,
+html[data-theme="dark"] .pagina-pedidos .indicador-card>p,
+html[data-theme="dark"] .pagina-dashboard .indicador-card>strong,
+html[data-theme="dark"] .pagina-pedidos .indicador-card>strong {
+    color: var(--d-texto);
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder,
+html[data-theme="dark"] .cabecalho-titulo .texto-apresentacao,
+html[data-theme="dark"] .secao-cabecalho p,
+html[data-theme="dark"] .linha-tempo > li.etapa-futura::before,
+html[data-theme="dark"] .secao-titulo p,
+html[data-theme="dark"] .perfil-grade-campos .campo-formulario input::placeholder,
+html[data-theme="dark"] .pagina-inicial .inicio-flutuante small,
+html[data-theme="dark"] .pagina-inicial .inicio-novidades-cabecalho p,
+html[data-theme="dark"] .pagina-inicial .inicio-rodape,
+html[data-theme="dark"] .cabecalho-titulo>p:last-child,
+html[data-theme="dark"] .data-hoje small,
+html[data-theme="dark"] .usuario-info span:not(.avatar-usuario),
+html[data-theme="dark"] .painel-titulo p,
+html[data-theme="dark"] .grafico-datas,
+html[data-theme="dark"] .status-legenda small,
+html[data-theme="dark"] .loja-indicador small,
+html[data-theme="dark"] .historico-card small {
+    color: var(--d-texto-mudo);
+}
+html[data-theme="dark"] .card p,
+html[data-theme="dark"] .cabecalho-titulo > p:last-child,
+html[data-theme="dark"] .usuario-info span,
+html[data-theme="dark"] .busca-descricao,
+html[data-theme="dark"] .atualizacao-info p,
+html[data-theme="dark"] .dashboard-rodape p,
+html[data-theme="dark"] .tabela-container td,
+html[data-theme="dark"] .formulario-nova-loja > p,
+html[data-theme="dark"] .inicio-novidades-cabecalho p,
+html[data-theme="dark"] .inicio-novidade p,
+html[data-theme="dark"] .inicio-novidade time,
+html[data-theme="dark"] .funcionario-email,
+html[data-theme="dark"] .funcionarios-nota,
+html[data-theme="dark"] .pagina-pedidos .indicador-card span,
+html[data-theme="dark"] .pagina-inicial .inicio-marca p,
+html[data-theme="dark"] .pagina-inicial .inicio-descricao,
+html[data-theme="dark"] .pagina-inicial .inicio-link-secundario,
+html[data-theme="dark"] .pagina-inicial .inicio-confiança,
+html[data-theme="dark"] .pagina-inicial .inicio-confiança b,
+html[data-theme="dark"] .pagina-inicial .etapas-icone,
+html[data-theme="dark"] .pagina-inicial .inicio-beneficio p,
+html[data-theme="dark"] .indicador-card>span,
+html[data-theme="dark"] .periodo-chip,
+html[data-theme="dark"] .resumo-legenda>div,
+html[data-theme="dark"] .grafico-rosca span,
+html[data-theme="dark"] .status-legenda>div,
+html[data-theme="dark"] .tabela-pedidos th,
+html[data-theme="dark"] .tabela-container th,
+html[data-theme="dark"] .tabela-pedidos td,
+html[data-theme="dark"] .loja-indicador h2,
+html[data-theme="dark"] .loja-indicador-detalhe,
+html[data-theme="dark"] .historico-card h2,
+html[data-theme="dark"] .pagina-dashboard .indicador-card>span,
+html[data-theme="dark"] .pagina-pedidos .indicador-card>span {
+    color: var(--d-texto-suave);
+}
+html[data-theme="dark"] .status-ocorrencia,
+html[data-theme="dark"] .mensagem-erro,
+html[data-theme="dark"] .link-ver-todos,
+html[data-theme="dark"] .dashboard-pedidos td a,
+html[data-theme="dark"] .status.entregue,
+html[data-theme="dark"] .atualizacao-info > span,
+html[data-theme="dark"] .detalhes-identificacao p,
+html[data-theme="dark"] .pedido-status-atual h3,
+html[data-theme="dark"] .pedido-status-atual p,
+html[data-theme="dark"] .pedido-linha-tempo > p,
+html[data-theme="dark"] .linha-tempo > li::before,
+html[data-theme="dark"] .linha-tempo > li p,
+html[data-theme="dark"] .linha-tempo > li time,
+html[data-theme="dark"] .linha-tempo > li.etapa-atual h3,
+html[data-theme="dark"] .pedido-informacoes h3,
+html[data-theme="dark"] .pedido-historico li,
+html[data-theme="dark"] .pedido-historico li strong,
+html[data-theme="dark"] .pedido-ocorrencias p,
+html[data-theme="dark"] .formulario-novo-pedido legend,
+html[data-theme="dark"] .formulario-novo-pedido input[readonly],
+html[data-theme="dark"] .acoes-formulario .btn-secundario,
+html[data-theme="dark"] .dashboard-indicadores .indicador h2,
+html[data-theme="dark"] .tabela-container td:first-child,
+html[data-theme="dark"] .tabela-container td a,
+html[data-theme="dark"] #mensagem-sem-lojas,
+html[data-theme="dark"] .formulario-nova-loja legend,
+html[data-theme="dark"] .status-entrega,
+html[data-theme="dark"] .historico-link,
+html[data-theme="dark"] .inicio-selo,
+html[data-theme="dark"] .pagina-login-cliente .marca-slogan,
+html[data-theme="dark"] .pagina-login-cliente .beneficio > span,
+html[data-theme="dark"] .pagina-login-cliente .login-frase-final span,
+html[data-theme="dark"] .pagina-login-cliente .login-etiqueta,
+html[data-theme="dark"] .pagina-login-cliente #esqueci-senha,
+html[data-theme="dark"] .pagina-login-cliente .login-cadastro a,
+html[data-theme="dark"] .tag-novidade,
+html[data-theme="dark"] .tag-noticia,
+html[data-theme="dark"] .btn-tabela-perigo,
+html[data-theme="dark"] .pagina-pedidos .dashboard-cabecalho .texto-apresentacao,
+html[data-theme="dark"] .pagina-historico .dashboard-cabecalho .texto-apresentacao,
+html[data-theme="dark"] .pagina-lojas .dashboard-cabecalho .texto-apresentacao,
+html[data-theme="dark"] .pagina-inicial .inicio-marca h1 span,
+html[data-theme="dark"] .pagina-inicial .inicio-etiqueta,
+html[data-theme="dark"] .pagina-inicial .inicio-selo,
+html[data-theme="dark"] .pagina-inicial .inicio-apresentacao h2 span,
+html[data-theme="dark"] .pagina-inicial .inicio-link-secundario strong,
+html[data-theme="dark"] .pagina-inicial .beneficio-icone,
+html[data-theme="dark"] .resumo-legenda strong,
+html[data-theme="dark"] .legenda-simbolo,
+html[data-theme="dark"] .tabela-pedidos a,
+html[data-theme="dark"] .loja-indicador-icone,
+html[data-theme="dark"] .historico-icone,
+html[data-theme="dark"] .historico-tag {
+    color: var(--d-destaque);
+}
+html[data-theme="dark"] .status.em-preparacao,
+html[data-theme="dark"] .loja-pendentes .loja-indicador-detalhe {
+    color: var(--d-alerta);
+}
+html[data-theme="dark"] .status.com-ocorrencia,
+html[data-theme="dark"] .pedido-ocorrencias .ocorrencia,
+html[data-theme="dark"] .pagina-dashboard .indicador-card.card-ocorrencia>strong,
+html[data-theme="dark"] .legenda-simbolo.ocorrencia,
+html[data-theme="dark"] .historico-ocorrencias .historico-icone {
+    color: var(--d-erro);
+}
+html[data-theme="dark"] .status-atual-detalhes,
+html[data-theme="dark"] .legenda-simbolo.entregue,
+html[data-theme="dark"] .loja-ativas .loja-indicador-icone,
+html[data-theme="dark"] .loja-ativas .loja-indicador-detalhe,
+html[data-theme="dark"] .historico-recentes .historico-icone {
+    color: var(--d-sucesso);
+}
+html[data-theme="dark"] .pagina-dashboard .indicadores-lista .indicador-card > p,
+html[data-theme="dark"] .pagina-pedidos .indicadores-lista .indicador-card > p,
+html[data-theme="dark"] .pagina-dashboard .indicadores-lista .indicador-card > strong,
+html[data-theme="dark"] .pagina-pedidos .indicadores-lista .indicador-card > strong,
+html[data-theme="dark"] .pagina-dashboard .indicadores-lista .indicador-card > span,
+html[data-theme="dark"] .pagina-pedidos .indicadores-lista .indicador-card > span,
+html[data-theme="dark"] .pagina-dashboard .indicadores-lista .indicador-card.card-transito > span,
+html[data-theme="dark"] .pagina-pedidos .indicadores-lista .indicador-card.card-transito > span {
+    color: var(--d-texto) !important;
+}
+html[data-theme="dark"] .pagina-dashboard .indicadores-lista .card-ocorrencia > strong,
+html[data-theme="dark"] .pagina-pedidos .indicadores-lista .card-ocorrencia > strong {
+    color: var(--d-erro) !important;
+}
+
+/* ----- Bordas e divisórias ----- */
+html[data-theme="dark"] button:focus-visible,
+html[data-theme="dark"] input[type="submit"]:focus-visible,
+html[data-theme="dark"] input[type="button"]:focus-visible,
+html[data-theme="dark"] input[type="reset"]:focus-visible,
+html[data-theme="dark"] .acoes-formulario .btn:focus-visible {
+    outline-color: var(--d-borda);
+}
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .indicador,
+html[data-theme="dark"] .btn-secundario,
+html[data-theme="dark"] .tabela-container,
+html[data-theme="dark"] .usuario-info,
+html[data-theme="dark"] .link-ver-todos,
+html[data-theme="dark"] .link-ver-todos:hover,
+html[data-theme="dark"] .indicador-card,
+html[data-theme="dark"] .busca-pedidos,
+html[data-theme="dark"] .atualizacao-ponto,
+html[data-theme="dark"] .linha-tempo > li::before,
+html[data-theme="dark"] .formulario-novo-pedido input,
+html[data-theme="dark"] .formulario-novo-pedido select,
+html[data-theme="dark"] .formulario-novo-pedido textarea,
+html[data-theme="dark"] #form-busca-lojas,
+html[data-theme="dark"] #form-busca-lojas input,
+html[data-theme="dark"] .tabela-container td a,
+html[data-theme="dark"] #mensagem-sem-lojas,
+html[data-theme="dark"] .formulario-nova-loja,
+html[data-theme="dark"] .formulario-nova-loja fieldset,
+html[data-theme="dark"] .formulario-nova-loja input,
+html[data-theme="dark"] .formulario-nova-loja .acoes-formulario button[type="reset"],
+html[data-theme="dark"] .historico-consulta,
+html[data-theme="dark"] #form-busca-historico input,
+html[data-theme="dark"] #form-busca-historico select,
+html[data-theme="dark"] .historico-registros .tabela-container,
+html[data-theme="dark"] .status-preparacao,
+html[data-theme="dark"] #mensagem-sem-historico,
+html[data-theme="dark"] .historico-atualizacoes,
+html[data-theme="dark"] .historico-atualizacoes .atualizacao-ponto,
+html[data-theme="dark"] .perfil-dados,
+html[data-theme="dark"] .perfil-seguranca,
+html[data-theme="dark"] .perfil-grupo,
+html[data-theme="dark"] .perfil-grade-campos .campo-formulario input,
+html[data-theme="dark"] .perfil-grade-campos .campo-formulario select,
+html[data-theme="dark"] .inicio-etiqueta,
+html[data-theme="dark"] .pagina-login-cliente .login-card,
+html[data-theme="dark"] .pagina-login-cliente #form-login-cliente .campo input,
+html[data-theme="dark"] .pagina-login-cliente #form-cadastro-cliente .campo input,
+html[data-theme="dark"] .inicio-novidade,
+html[data-theme="dark"] .funcionarios-filtro,
+html[data-theme="dark"] .funcionario-salario,
+html[data-theme="dark"] .btn-tabela-primario,
+html[data-theme="dark"] .formulario-nova-loja select,
+html[data-theme="dark"] .icone-opcao:hover,
+html[data-theme="dark"] .icone-opcao:focus-visible,
+html[data-theme="dark"] .icone-opcao.selecionado,
+html[data-theme="dark"] .pagina-pedidos .indicador-card,
+html[data-theme="dark"] .pagina-pedidos .filtros-pedidos,
+html[data-theme="dark"] .pagina-historico .historico-atualizacoes,
+html[data-theme="dark"] .pagina-lojas .dashboard-indicadores .indicador,
+html[data-theme="dark"] .pagina-lojas #formulario-nova-loja,
+html[data-theme="dark"] .pagina-lojas #convidar-funcionario,
+html[data-theme="dark"] .pagina-inicial .inicio-etiqueta,
+html[data-theme="dark"] .pagina-inicial .inicio-selo,
+html[data-theme="dark"] .pagina-inicial .inicio-flutuante,
+html[data-theme="dark"] .pagina-inicial .inicio-beneficio,
+html[data-theme="dark"] .pagina-inicial .inicio-novidades,
+html[data-theme="dark"] .pagina-inicial .inicio-novidade,
+html[data-theme="dark"] .data-hoje,
+html[data-theme="dark"] .painel-resumo,
+html[data-theme="dark"] .painel-status,
+html[data-theme="dark"] .periodo-chip,
+html[data-theme="dark"] .dashboard-pedidos,
+html[data-theme="dark"] .dashboard-atualizacoes,
+html[data-theme="dark"] .lojas-indicadores .loja-indicador,
+html[data-theme="dark"] .historico-indicadores .historico-card,
+html[data-theme="dark"] .pagina-dashboard .indicador-card {
+    border-color: var(--d-borda);
+}
+html[data-theme="dark"] hr,
+html[data-theme="dark"] .dashboard-rodape,
+html[data-theme="dark"] .pagina-login-cliente .login-voltar,
+html[data-theme="dark"] .pagina-pedidos .dashboard-pedidos,
+html[data-theme="dark"] .pagina-inicial .inicio-rodape {
+    border-top-color: var(--d-borda);
+}
+html[data-theme="dark"] .status-ocorrencia,
+html[data-theme="dark"] .status.com-ocorrencia,
+html[data-theme="dark"] .pedido-ocorrencias .ocorrencia,
+html[data-theme="dark"] .btn-tabela-perigo {
+    border-color: #5C3A40;
+}
+html[data-theme="dark"] td,
+html[data-theme="dark"] .dashboard-cabecalho,
+html[data-theme="dark"] .tabela-container th,
+html[data-theme="dark"] .tabela-container td,
+html[data-theme="dark"] .historico-registros td,
+html[data-theme="dark"] .historico-atualizacoes .atualizacao-item,
+html[data-theme="dark"] .perfil-opcoes-notificacao .campo-checkbox,
+html[data-theme="dark"] .pagina-inicial .inicio-cabecalho,
+html[data-theme="dark"] .grafico-linhas-fundo span,
+html[data-theme="dark"] .tabela-pedidos th,
+html[data-theme="dark"] .tabela-pedidos td {
+    border-bottom-color: var(--d-borda);
+}
+html[data-theme="dark"] .mensagem-erro,
+html[data-theme="dark"] .status.em-transito,
+html[data-theme="dark"] .status.em-preparacao,
+html[data-theme="dark"] .status.entregue,
+html[data-theme="dark"] .detalhes-identificacao,
+html[data-theme="dark"] .pedido-status-atual,
+html[data-theme="dark"] .status-atual-detalhes,
+html[data-theme="dark"] .pedido-linha-tempo,
+html[data-theme="dark"] .pedido-informacoes,
+html[data-theme="dark"] .pedido-informacoes > div,
+html[data-theme="dark"] .pedido-historico,
+html[data-theme="dark"] .pedido-ocorrencias,
+html[data-theme="dark"] .pedido-ocorrencias p,
+html[data-theme="dark"] .formulario-novo-pedido,
+html[data-theme="dark"] .formulario-novo-pedido fieldset,
+html[data-theme="dark"] .pagina-historico .dashboard-cabecalho,
+html[data-theme="dark"] .pagina-lojas .dashboard-cabecalho {
+    border-color: #3A6A90;
+}
+html[data-theme="dark"] .usuario-info,
+html[data-theme="dark"] .linha-tempo > li {
+    border-left-color: var(--d-borda);
+}
+html[data-theme="dark"] .linha-tempo > li.etapa-concluida,
+html[data-theme="dark"] .pedido-historico li,
+html[data-theme="dark"] .pagina-historico .historico-registros {
+    border-left-color: #3A6A90;
+}
+html[data-theme="dark"] .pedido-ocorrencias {
+    border-left-color: #5E4D2B;
+}
+html[data-theme="dark"] .acoes-formulario,
+html[data-theme="dark"] .pagina-historico .historico-indicadores .indicador:nth-child(2),
+html[data-theme="dark"] .pagina-lojas .funcionarios-loja {
+    border-top-color: #3A6A90;
+}
+html[data-theme="dark"] .dashboard-indicadores .indicador:nth-child(3) {
+    border-top-color: #5E4D2B;
+}
+html[data-theme="dark"] .status-entrega {
+    border-color: #2F5A44;
+}
+html[data-theme="dark"] .status-criacao {
+    border-color: #5E4D2B;
+}
+html[data-theme="dark"] .pagina-dashboard .indicadores-lista .indicador-card,
+html[data-theme="dark"] .pagina-pedidos .indicadores-lista .indicador-card {
+    border-color: var(--d-borda) !important;
+}
+
+/* ---------- 4. Menu lateral (azul profundo próprio do tema escuro) ---------- */
+html[data-theme="dark"] .menu-lateral {
+    background: linear-gradient(180deg, #0F2D4A 0%, #0A2038 100%);
+    border-right-color: #1F4B73;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.45);
+    color: #E3EDF5;
+}
+html[data-theme="dark"] .menu-logo { border-bottom-color: rgba(150, 195, 230, 0.26); }
+html[data-theme="dark"] .menu-logo h1,
+html[data-theme="dark"] .menu-logo h2 { color: #FFFFFF; }
+html[data-theme="dark"] .menu-logo h1 span,
+html[data-theme="dark"] .menu-logo h2 span { color: var(--d-destaque); }
+html[data-theme="dark"] .menu-logo p { color: #A9C2D6; }
+html[data-theme="dark"] .menu-titulo { color: var(--d-destaque) !important; }
+html[data-theme="dark"] .menu-link { color: #D5E3EE; }
+html[data-theme="dark"] .menu-link::before { color: #86B4D3; }
+html[data-theme="dark"] .menu-link:hover {
+    background: rgba(124, 196, 240, 0.16);
+    border-color: rgba(124, 196, 240, 0.2);
+    color: #FFFFFF;
+}
+html[data-theme="dark"] .menu-link.ativo {
+    background: #DCEBF8;
+    color: #0A2038;
+    box-shadow: inset 4px 0 var(--d-destaque-forte);
+}
+html[data-theme="dark"] .menu-link.ativo::before { color: #1769D2; }
+html[data-theme="dark"] .menu-link.ativo:hover { background: #FFFFFF; color: #0A2038; }
+html[data-theme="dark"] .menu-rodape { border-top-color: rgba(150, 195, 230, 0.26); }
+html[data-theme="dark"] .menu-rodape .menu-link:hover {
+    background: rgba(255, 120, 110, 0.16);
+    color: #FFC9C3;
+}
+html[data-theme="dark"] .menu-hamburger {
+    background: #0F2D4A;
+    border-color: #2C5F8C;
+}
+
+/* ---------- 5. Botão de alternância de tema ---------- */
+html[data-theme="dark"] .botao-tema {
+    background: var(--d-superficie-2);
+    color: var(--d-texto);
+    border-color: var(--d-borda-forte);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- 6. Cartões de indicadores (Dashboard e Pedidos) ----------
+   No style.css estes cartões usam !important (fundo claro + ilustração
+   por trás do texto). Aqui o mesmo esquema de camadas é mantido, com base
+   azul-noite, véu escuro sobre a ilustração e texto claro.
+   Camadas: ::after = ilustração, ::before = véu, texto por cima. */
+html[data-theme="dark"] .pagina-dashboard .indicadores-lista .indicador-card,
+html[data-theme="dark"] .pagina-pedidos .indicadores-lista .indicador-card {
+    background: var(--d-superficie) !important;
+    border-color: var(--d-borda) !important;
+    box-shadow: 0 7px 22px rgba(0, 0, 0, 0.38) !important;
+}
+html[data-theme="dark"] .pagina-dashboard .indicadores-lista .indicador-card::before,
+html[data-theme="dark"] .pagina-pedidos .indicadores-lista .indicador-card::before {
+    background: linear-gradient(90deg,
+        rgba(27, 38, 51, 0.99) 0%,
+        rgba(27, 38, 51, 0.94) 36%,
+        rgba(27, 38, 51, 0.55) 72%,
+        rgba(27, 38, 51, 0.16) 100%) !important;
+}
+html[data-theme="dark"] .pagina-dashboard .indicadores-lista .card-ocorrencia::before,
+html[data-theme="dark"] .pagina-pedidos .indicadores-lista .card-ocorrencia::before {
+    background: linear-gradient(90deg,
+        rgba(44, 29, 36, 0.99) 0%,
+        rgba(44, 29, 36, 0.94) 38%,
+        rgba(44, 29, 36, 0.55) 75%,
+        rgba(44, 29, 36, 0.16) 100%) !important;
+}
+html[data-theme="dark"] .pagina-dashboard .indicadores-lista .card-ocorrencia,
+html[data-theme="dark"] .pagina-pedidos .indicadores-lista .card-ocorrencia {
+    background: #2C1D24 !important;
+    border-color: #5C3A40 !important;
+}
+/* As ilustrações têm fundos brancos próprios. invert + hue-rotate escurece o fundo mantendo
+   as cores, e 'screen' faz o preto virar a cor do cartão (isolation:isolate restringe o blend ao cartão). */
+html[data-theme="dark"] .pagina-dashboard .indicadores-lista .indicador-card::after,
+html[data-theme="dark"] .pagina-pedidos .indicadores-lista .indicador-card::after {
+    mix-blend-mode: screen;
+    filter: invert(1) hue-rotate(180deg) brightness(0.95) saturate(1.25) blur(1.15px) !important;
+}
+html[data-theme="dark"] .pagina-dashboard .indicadores-lista .indicador-card > p,
+html[data-theme="dark"] .pagina-dashboard .indicadores-lista .indicador-card > strong,
+html[data-theme="dark"] .pagina-dashboard .indicadores-lista .indicador-card > span,
+html[data-theme="dark"] .pagina-pedidos .indicadores-lista .indicador-card > p,
+html[data-theme="dark"] .pagina-pedidos .indicadores-lista .indicador-card > strong,
+html[data-theme="dark"] .pagina-pedidos .indicadores-lista .indicador-card > span {
+    color: #F1F5F9 !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7) !important;
+}
+html[data-theme="dark"] .pagina-dashboard .indicadores-lista .card-ocorrencia > strong,
+html[data-theme="dark"] .pagina-pedidos .indicadores-lista .card-ocorrencia > strong {
+    color: var(--d-erro) !important;
+}
+/* Cartão "Em trânsito": véu mais longo para separar texto e van. */
+html[data-theme="dark"] .pagina-dashboard .indicadores-lista .indicador-card.card-transito::before,
+html[data-theme="dark"] .pagina-pedidos .indicadores-lista .indicador-card.card-transito::before {
+    background: linear-gradient(90deg,
+        rgba(27, 38, 51, 1) 0%,
+        rgba(27, 38, 51, 0.99) 43%,
+        rgba(27, 38, 51, 0.9) 55%,
+        rgba(27, 38, 51, 0.18) 78%,
+        rgba(27, 38, 51, 0) 100%) !important;
+}
+html[data-theme="dark"] .pagina-dashboard .indicadores-lista .indicador-card.card-transito > span,
+html[data-theme="dark"] .pagina-pedidos .indicadores-lista .indicador-card.card-transito > span {
+    color: #F1F5F9 !important;
+}
+
+/* ---------- 7. Fundos em gradiente (o gerador de cores não os cobre) ---------- */
+html[data-theme="dark"] .pagina-lojas .dashboard-cabecalho {
+    background: linear-gradient(135deg, var(--d-superficie) 0%, #1A3047 100%);
+    border-color: var(--d-borda);
+}
+
+
+/* Status adicionais do contrato PEDIDO */
+
+html[data-theme="dark"] .status.a-fazer,
+html[data-theme="dark"] .status.sem-status {
+    color: #F8D48A;
+    background-color: #403014;
+    border-color: #8A6A2A;
+}
+
+html[data-theme="dark"] .status.em-producao {
+    color: #BAE6FD;
+    background-color: #12354A;
+    border-color: #27617D;
+}
+
+html[data-theme="dark"] .status.finalizado {
+    color: #BBF7D0;
+    background-color: #123B2B;
+    border-color: #28744C;
+}
+
+html[data-theme="dark"] .historico-movimentacao-detalhe {
+    color: #B8C7D9;
+}
+
+/* ---------- Premium (premium-page.html e box do perfil) ----------
+   Borda e botões dourados permanecem; só superfícies e textos mudam. */
+html[data-theme="dark"] .premium-status {
+    border-color: #6B5620;
+    background: #2A2517;
+    color: #F2D58A;
+}
+html[data-theme="dark"] .premium-status.premium-status-ativo {
+    border-color: #D4A93C;
+    background: #332C17;
+    color: #FBE5A0;
+}
+html[data-theme="dark"] .premium-plano,
+html[data-theme="dark"] .perfil-premium {
+    background:
+        linear-gradient(var(--d-superficie), #202A38) padding-box,
+        linear-gradient(135deg, #F8E08E 0%, #D4A93C 48%, #A87A12 100%) border-box;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+}
+html[data-theme="dark"] .premium-duracao,
+html[data-theme="dark"] .premium-preco,
+html[data-theme="dark"] .perfil-premium h2,
+html[data-theme="dark"] .perfil-premium-ativo .perfil-premium-texto {
+    color: var(--d-texto);
+}
+html[data-theme="dark"] .premium-duracao strong,
+html[data-theme="dark"] .perfil-premium-etiqueta {
+    color: #F2C14E;
+}
+html[data-theme="dark"] .premium-detalhe,
+html[data-theme="dark"] .premium-aviso-mvp,
+html[data-theme="dark"] .perfil-premium-texto {
+    color: var(--d-texto-suave);
+}
+html[data-theme="dark"] .premium-selo-base {
+    background: linear-gradient(135deg, #2A3A4F, #3E546C);
+    color: #F8E08E;
+}
+html[data-theme="dark"] .btn-premium-comprar:focus-visible,
+html[data-theme="dark"] .perfil-premium-link:focus-visible {
+    outline-color: #F2C14E;
+}
+html[data-theme="dark"] .menu-link[href="premium-page.html"].ativo::before {
+    color: #B8860B;
+}

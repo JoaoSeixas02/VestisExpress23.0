@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Premium Time! | Vestis Express</title>
+
+    <link rel="stylesheet" href="style.css">
+    <!-- Tema escuro: ligado/desligado por js/tema.js (propriedade "disabled"). -->
+    <link rel="stylesheet" href="tema-escuro.css" id="tema-escuro-css">
+    <!-- SEM defer: aplica o tema salvo antes da página ser pintada (evita flash). -->
+    <script src="js/tema.js"></script>
+    <script src="js/site.js" defer></script>
+    <script src="js/menu.js" defer></script>
+    <script src="js/notificacoes.js" defer></script>
+    <script src="js/premium.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Estrutura principal da área empresarial -->
+    <div class="dashboard-container">
+
+        <!-- Menu lateral padronizado -->
+        <aside class="menu-lateral">
+
+            <div class="menu-logo">
+                <img class="menu-logo-img" src="assets/LOGO_VestisExpress.png" alt="Vestis Express" width="287" height="266">
+                <p>Moda, conexão e agilidade.</p>
+            </div>
+
+            <!-- Navegação principal -->
+            <nav class="menu-navegacao" aria-label="Menu principal">
+
+                <p class="menu-titulo">MENU PRINCIPAL</p>
+
+                <a href="dashboard.html" class="menu-link">
+                    Dashboard
+                </a>
+
+                <a href="pedidos.html" class="menu-link">
+                    Pedidos
+                </a>
+
+                <a href="novo-pedido.html" class="menu-link">
+                    Novo pedido
+                </a>
+
+                <a href="lojas.html" class="menu-link">
+                    Lojas
+                </a>
+
+                <a href="historico.html" class="menu-link">
+                    Histórico
+                </a>
+
+                <a href="perfil.html" class="menu-link">
+                    Meu perfil
+                </a>
+
+                <a href="premium-page.html"
+                   class="menu-link ativo"
+                   aria-current="page">
+                    Premium Time!
+                </a>
+
+            </nav>
+
+            <!-- Área inferior do menu -->
+            <div class="menu-rodape">
+                <a href="login.html" class="menu-link">
+                    Sair
+                </a>
+            </div>
+
+        </aside>
+
+        <!-- Conteúdo principal -->
+        <main class="dashboard-conteudo">
+
+            <!-- Cabeçalho padronizado -->
+            <header class="dashboard-cabecalho">
+
+                <div class="cabecalho-titulo">
+
+                    <p class="texto-apresentacao">
+                        Vestis Express / Premium
+                    </p>
+
+                    <h1>Premium Time!</h1>
+
+                    <p>
+                        Escolha o plano ideal e aproveite os benefícios
+                        exclusivos do Vestis Premium.
+                    </p>
+
+                </div>
+
+            </header>
+
+            <!-- Situação atual da assinatura (preenchida com dados da API) -->
+            <p id="premium-status" class="premium-status" role="status" aria-live="polite">
+                Verificando sua conta...
+            </p>
+
+            <!-- Planos Premium. Preços exibidos apenas para apresentação; a API valida a duração. -->
+            <section class="premium-planos" aria-label="Planos Premium">
+
+                <article class="premium-plano">
+                    <span class="premium-selo premium-selo-base">BASE</span>
+                    <h2 class="premium-duracao"><strong>30</strong> dias</h2>
+                    <p class="premium-preco"><small>R$</small> 29,90</p>
+                    <p class="premium-detalhe">Plano de entrada para conhecer o Premium.</p>
+                    <button type="button" class="btn-premium-comprar" data-dias="30">COMPRAR</button>
+                </article>
+
+                <article class="premium-plano">
+                    <span class="premium-selo">10% OFF</span>
+                    <h2 class="premium-duracao"><strong>90</strong> dias</h2>
+                    <p class="premium-preco"><small>R$</small> 80,00</p>
+                    <p class="premium-detalhe">Três meses de acesso com desconto.</p>
+                    <button type="button" class="btn-premium-comprar" data-dias="90">COMPRAR</button>
+                </article>
+
+                <article class="premium-plano">
+                    <span class="premium-selo">20% OFF</span>
+                    <h2 class="premium-duracao"><strong>180</strong> dias</h2>
+                    <p class="premium-preco"><small>R$</small> 140,00</p>
+                    <p class="premium-detalhe">Seis meses de acesso com desconto maior.</p>
+                    <button type="button" class="btn-premium-comprar" data-dias="180">COMPRAR</button>
+                </article>
+
+                <article class="premium-plano">
+                    <span class="premium-selo">25% OFF</span>
+                    <h2 class="premium-duracao"><strong>360</strong> dias</h2>
+                    <p class="premium-preco"><small>R$</small> 270,00</p>
+                    <p class="premium-detalhe">Um ano completo com o melhor desconto.</p>
+                    <button type="button" class="btn-premium-comprar" data-dias="360">COMPRAR</button>
+                </article>
+
+            </section>
+
+            <p class="premium-aviso-mvp">
+                O Vestis Express está em fase MVP: a compra é uma simulação de
+                ativação, sem cobrança financeira real.
+            </p>
+
+            <!-- Rodapé padronizado -->
+            <footer class="dashboard-rodape">
+
+                <p>
+                    &copy; 2026 Vestis Express.
+                    Todos os direitos reservados.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

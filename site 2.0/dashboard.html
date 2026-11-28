@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Vestis Express</title>
+
+    <link rel="stylesheet" href="style.css">
+    <!-- Tema escuro: ligado/desligado por js/tema.js (propriedade "disabled"). -->
+    <link rel="stylesheet" href="tema-escuro.css" id="tema-escuro-css">
+    <!-- SEM defer: aplica o tema salvo antes da página ser pintada (evita flash). -->
+    <script src="js/tema.js"></script>
+    <script src="js/site.js" defer></script>
+    <script src="js/menu.js" defer></script>
+    <script src="js/notificacoes.js" defer></script>
+    <script src="js/validacoes.js" defer></script>
+    <script src="js/api-pedidos.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
+</head>
+
+<body class="pagina-dashboard">
+
+    <!-- =========================================
+         ESTRUTURA PRINCIPAL DO PAINEL
+    ========================================== -->
+
+    <div class="dashboard-container">
+
+        <!-- MENU LATERAL -->
+
+        <aside class="menu-lateral">
+
+            <!-- Identidade visual da marca -->
+
+            <div class="menu-logo">
+                <img class="menu-logo-img" src="assets/LOGO_VestisExpress.png" alt="Vestis Express" width="287" height="266">
+                <p>Moda, conexão e agilidade.</p>
+            </div>
+
+            <!-- Navegação entre as páginas -->
+
+            <nav class="menu-navegacao">
+
+                <p class="menu-titulo">MENU PRINCIPAL</p>
+
+                <a
+                    href="dashboard.html"
+                    class="menu-link ativo"
+                    aria-current="page"
+                >
+                    Dashboard
+                </a>
+
+                <a href="pedidos.html" class="menu-link">
+                    Pedidos
+                </a>
+
+                <a href="novo-pedido.html" class="menu-link">
+                    Novo pedido
+                </a>
+
+                <a href="lojas.html" class="menu-link">
+                    Lojas
+                </a>
+
+                <a href="historico.html" class="menu-link">
+                    Histórico
+                </a>
+
+                <a href="perfil.html" class="menu-link">
+                    Meu perfil
+                </a>
+
+                <a href="premium-page.html" class="menu-link">
+                    Premium Time!
+                </a>
+
+                <!-- Ação de saída -->
+
+                <div class="menu-rodape">
+
+                    <a href="login.html" class="menu-link">
+                        Sair
+                    </a>
+
+                </div>
+
+            </nav>
+
+        </aside>
+
+        <!-- =========================================
+             CONTEÚDO PRINCIPAL
+        ========================================== -->
+
+        <main class="dashboard-conteudo">
+
+            <section id="area-convites" class="area-convites" hidden aria-live="polite">
+                <div class="secao-titulo">
+                    <h2>Convites de loja</h2>
+                    <p>Você recebeu um convite para fazer parte de uma equipe.</p>
+                </div>
+                <div id="lista-convites" class="lista-convites"></div>
+            </section>
+
+            <!-- CABEÇALHO -->
+
+            <header class="dashboard-cabecalho">
+                <section class="dashboard-lojas" aria-label="Lojas da conta">
+    <div class="secao-cabecalho">
+        <div>
+            <h2>Minhas lojas</h2>
+            <p>Lojas vinculadas à sua conta.</p>
+        </div>
+    </div>
+
+    <ul id="lista-lojas" aria-live="polite">
+        <li>Carregando lojas...</li>
+    </ul>
+</section>
+
+                <div class="cabecalho-titulo">
+
+                    <p class="texto-apresentacao">
+                        Vestis Express / Painel de controle
+                    </p>
+
+                    <h1>Dashboard</h1>
+
+                    <p>
+                        Acompanhe os pedidos e as movimentações
+                        da sua empresa.
+                    </p>
+
+                </div>
+
+                <!-- Identificação do usuário -->
+
+                <div class="dashboard-topo-acoes">
+
+    <div class="data-hoje">
+        <span aria-hidden="true">▦</span>
+        <div>
+            <small>DATA DE HOJE</small>
+            <strong id="data-hoje">Carregando...</strong>
+        </div>
+    </div>
+
+    <div class="usuario-info">
+        <span class="avatar-usuario" id="avatar-usuario">VE</span>
+        <div>
+            <p id="nome-usuario">Usuário</p>
+            <span>Área empresarial</span>
+        </div>
+    </div>
+
+</div>
+
+            </header>
+
+            <!-- =========================================
+                 INDICADORES DOS PEDIDOS
+            ========================================== -->
+
+            <section
+                class="dashboard-indicadores"
+                aria-label="Resumo dos pedidos"
+            >
+
+                <h2>Resumo dos pedidos</h2>
+
+                <div class="indicadores-lista">
+
+    <article class="indicador-card card-total">
+        <p>Total de pedidos</p>
+        <strong id="indicador-total">—</strong>
+        <span>Pedidos cadastrados</span>
+    </article>
+
+    <article class="indicador-card card-preparacao">
+        <p>Em produção</p>
+        <strong id="indicador-producao">—</strong>
+        <span>Pedidos em etapas de produção</span>
+    </article>
+
+    <article class="indicador-card card-transito">
+        <p>Concluídos</p>
+        <strong id="indicador-concluidos">—</strong>
+        <span>Produção finalizada</span>
+    </article>
+
+    <article class="indicador-card card-entregue">
+        <p>Entregues</p>
+        <strong id="indicador-entregues">—</strong>
+        <span>Pedidos entregues</span>
+    </article>
+
+    <article class="indicador-card card-ocorrencia">
+        <p>Com ocorrência</p>
+        <strong id="indicador-ocorrencias">—</strong>
+        <span>Indicador aguardando integração</span>
+    </article>
+
+</div>
+
+            </section>
+
+            <!-- =========================================
+                 BUSCA E PEDIDOS RECENTES
+            ========================================== -->
+
+            <!-- =====================================================================
+                 BLOCO DE ANÁLISE (.dashboard-visualizacoes) — COMEÇA AQUI
+                 ---------------------------------------------------------------------
+                 Contém dois painéis independentes, lado a lado:
+                   1) <article class="painel-resumo">  → "Resumo de pedidos"
+                   2) <article class="painel-status">  → "Status dos pedidos"
+
+                 COMO REMOVER (sem quebrar o site):
+                   • Só o "Resumo de pedidos": apague o <article class="painel-resumo">
+                     inteiro (do comentário "PAINEL 1" até o </article> dele).
+                   • Só o "Status dos pedidos": apague o <article class="painel-status">
+                     inteiro (do comentário "PAINEL 2" até o </article> dele).
+                   • Os DOIS painéis: apague a <section class="dashboard-visualizacoes">
+                     inteira (deste comentário até o comentário "BLOCO DE ANÁLISE —
+                     TERMINA AQUI"). Os elementos abaixo (busca, pedidos recentes e
+                     últimas atualizações) não dependem deste bloco.
+                   • Se sobrar só um painel, a grade de 2 colunas deixa uma coluna
+                     vazia: nesse caso, em style.css, deixe .dashboard-visualizacoes
+                     com "grid-template-columns: 1fr".
+
+                 DEPENDÊNCIAS JAVASCRIPT (verificadas):
+                   • Os painéis de resumo/gráficos não são usados pelo fluxo de convites.
+                     A área #area-convites é separada e integrada com /convites/me.
+                   • js/dashboard.js usa apenas: ".dashboard-pedidos tbody",
+                     "#buscar-pedido", "#btn-buscar-pedido", os cards de indicadores
+                     (.indicador-card) e a lista de últimas atualizações. Esses
+                     elementos ficam FORA deste bloco.
+                   • Os demais scripts (menu.js, tema.js, site.js, notificacoes.js,
+                     validacoes.js) não dependem destes painéis.
+                   • Se no futuro estes gráficos passarem a ser alimentados por
+                     JavaScript, procure no js por ".painel-resumo", ".painel-status",
+                     ".grafico-rosca" e ".grafico-linha" antes de remover.
+                   • CSS: as regras destes painéis ficam em style.css (buscar por
+                     ".painel-resumo", ".painel-status", ".resumo-grafico-layout",
+                     ".status-grafico-layout") e podem ser removidas depois, se quiser
+                     limpar o arquivo; deixá-las não causa nenhum efeito.
+            ====================================================================== -->
+            <section class="dashboard-visualizacoes"
+         aria-label="Análises dos pedidos">
+
+    <article class="painel-resumo">
+        <div class="painel-titulo">
+            <div>
+                <h2>Resumo de pedidos</h2>
+                <p>Análise de movimentação</p>
+            </div>
+        </div>
+
+        <p>
+            Os gráficos serão disponibilizados em uma próxima etapa,
+            após a implementação dos indicadores históricos.
+        </p>
+    </article>
+
+    <article class="painel-status">
+        <div class="painel-titulo">
+            <div>
+                <h2>Status dos pedidos</h2>
+                <p>Distribuição atual</p>
+            </div>
+        </div>
+
+        <p>
+            A visualização gráfica estará disponível futuramente.
+        </p>
+    </article>
+
+</section>
+            <!-- BLOCO DE ANÁLISE (.dashboard-visualizacoes) — TERMINA AQUI -->
+
+            <section class="dashboard-pedidos">
+
+                <!-- Busca rápida -->
+
+                <div class="busca-pedidos">
+
+                    <label for="buscar-pedido">
+                        Buscar pedido
+                    </label>
+
+                    <div class="busca-pedidos-campo">
+
+                        <input
+                            type="search"
+                            id="buscar-pedido"
+                            name="buscar-pedido"
+                            placeholder="Digite código, cliente, produto ou ocorrência..."
+                            aria-label="Buscar pedido por código, cliente, produto ou ocorrência"
+                        >
+
+                        <button
+                            type="button"
+                            id="btn-buscar-pedido"
+                        >
+                            Buscar
+                        </button>
+
+                    </div>
+
+                    <p class="busca-descricao">
+                        Pesquise pelo código do pedido ou pelo nome do cliente.
+                    </p>
+
+                </div>
+
+                <!-- Título da seção -->
+
+                <div class="secao-cabecalho">
+
+                    <div>
+
+                        <h2>Pedidos recentes</h2>
+
+                        <p>
+                            Consulte as últimas movimentações dos pedidos.
+                        </p>
+
+                    </div>
+
+                    <a
+                        href="pedidos.html"
+                        class="link-ver-todos"
+                    >
+                        Ver todos os pedidos
+                    </a>
+
+                </div>
+
+                <!-- Tabela de pedidos -->
+
+                <div class="tabela-container">
+
+                    <table class="tabela-pedidos">
+
+                        <thead>
+
+                            <tr>
+                                <th scope="col">Código</th>
+                                <th scope="col">Produto</th>
+                                <th scope="col">Cliente</th>
+                                <th scope="col">Data do pedido</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Ocorrência</th>
+                                <th scope="col">Processo</th>
+                                <th scope="col">Previsão de entrega</th>
+                                <th scope="col">Ação</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+    <tr>
+        <td colspan="9">Carregando pedidos...</td>
+    </tr>
+</tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- =========================================
+                 ÚLTIMAS ATUALIZAÇÕES
+            ========================================== -->
+
+            <section class="dashboard-atualizacoes">
+
+                <div class="secao-cabecalho">
+
+                    <div>
+
+                        <h2>Últimas atualizações</h2>
+
+                        <p>
+                            Acompanhe o que aconteceu recentemente.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="lista-atualizacoes">
+            <p>Carregando atualizações...</p>
+                </div>
+
+            </section>
+
+            <!-- =========================================
+                 RODAPÉ
+            ========================================== -->
+
+            <footer class="dashboard-rodape">
+
+                <p>
+                    Vestis Express © 2026 —
+                    Painel de acompanhamento logístico.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

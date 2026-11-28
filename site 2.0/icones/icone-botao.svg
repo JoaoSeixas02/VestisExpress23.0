@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Ícone botao">
+  <rect width="256" height="256" fill="#78C5E5"/>
+  <g fill="none" stroke="#082B3A" stroke-width="12"><circle cx="128" cy="128" r="66"/><circle cx="128" cy="128" r="42"/></g><g fill="#082B3A"><circle cx="114" cy="114" r="7"/><circle cx="142" cy="114" r="7"/><circle cx="114" cy="142" r="7"/><circle cx="142" cy="142" r="7"/></g>
+</svg>

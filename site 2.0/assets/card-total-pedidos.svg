@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 430">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#F7FBFD"/><stop offset="1" stop-color="#E7F3F8"/></linearGradient>
+ <linearGradient id="boxFront" x2=".9" y2="1"><stop stop-color="#E9C99F"/><stop offset="1" stop-color="#C79661"/></linearGradient>
+ <linearGradient id="boxSide" x2="1" y2="1"><stop stop-color="#D6AE7D"/><stop offset="1" stop-color="#B77F4D"/></linearGradient>
+ <linearGradient id="boxTop" x2="1" y2="1"><stop stop-color="#FFF0D8"/><stop offset="1" stop-color="#E5C69D"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#24465B" flood-opacity=".2"/></filter>
+</defs>
+<rect width="700" height="430" rx="28" fill="url(#bg)"/>
+<circle cx="640" cy="30" r="135" fill="#fff" opacity=".6"/>
+<g filter="url(#shadow)" stroke="#B58A60" stroke-width="2.5" stroke-linejoin="round">
+ <!-- rear box -->
+ <g transform="translate(360 42)"><path d="M0 55 100 5l104 50-103 54Z" fill="url(#boxTop)"/><path d="M0 55l101 54v132L0 188Z" fill="url(#boxFront)"/><path d="M101 109 204 55v133l-103 53Z" fill="url(#boxSide)"/><path d="M58 26 161 80" stroke="#FFF6E8" stroke-width="15"/><path d="M101 8v52" stroke="#D5B184" stroke-width="2"/></g>
+ <!-- left front box -->
+ <g transform="translate(100 145)"><path d="M0 45 91 0l96 45-94 51Z" fill="url(#boxTop)"/><path d="M0 45l93 51v120L0 166Z" fill="url(#boxFront)"/><path d="M93 96l94-51v121l-94 50Z" fill="url(#boxSide)"/><path d="M56 17 149 66" stroke="#FFF5E4" stroke-width="13"/></g>
+ <!-- right small box -->
+ <g transform="translate(425 260) scale(.82)"><path d="M0 45 91 0l96 45-94 51Z" fill="url(#boxTop)"/><path d="M0 45l93 51v120L0 166Z" fill="url(#boxFront)"/><path d="M93 96l94-51v121l-94 50Z" fill="url(#boxSide)"/><path d="M56 17 149 66" stroke="#FFF5E4" stroke-width="13"/></g>
+</g>
+</svg>

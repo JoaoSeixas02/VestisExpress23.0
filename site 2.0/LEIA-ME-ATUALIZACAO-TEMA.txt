@@ -1,0 +1,27 @@
+VESTIS EXPRESS — ARQUITETURA DE TEMAS (Update Final BETAv1)
+
+ARQUIVOS
+  style.css        Estrutura, layout, componentes, responsividade e tema CLARO (sempre carregado).
+  tema-escuro.css  Camada de cores do tema ESCURO. Só cores; nada de layout.
+  js/tema.js       Liga/desliga o tema, guarda a escolha e cria o botão de alternância.
+
+COMO FUNCIONA
+  - Todas as páginas têm, no <head>, nesta ordem:
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="tema-escuro.css" id="tema-escuro-css">
+        <script src="js/tema.js"></script>        (SEM defer — evita "flash" do tema errado)
+  - tema.js lê localStorage["vestis-tema"] ("claro" | "escuro"), define link.disabled
+    e coloca/retira data-theme="dark" no <html>. Um único <link>, nunca carregado duas vezes.
+  - As regras do tema-escuro.css usam o prefixo  html[data-theme="dark"]  para vencer o style.css.
+
+MANUTENÇÃO
+  - Novo componente com cor fixa no style.css → adicione a contraparte no tema-escuro.css
+    (ou use as variáveis --cor-*, que o tema escuro já remapeia).
+  - Nova página → copie as 3 linhas acima no <head>.
+
+SIDEBAR
+  Azul profundo nos dois temas (claro: #0F3A55→#0B2C44 no style.css; escuro: #0F2D4A→#0A2038 no tema-escuro.css).
+
+MENU HAMBÚRGUER (≤ 900px)
+  Bloco "MENU LATERAL — COMPORTAMENTO RESPONSIVO" no FIM do style.css. Fica no fim de propósito:
+  nenhuma regra posterior pode alterar position/width/padding do drawer.

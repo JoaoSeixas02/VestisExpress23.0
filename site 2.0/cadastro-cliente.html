@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Criar conta | Vestis Express</title>
+
+    <link rel="stylesheet" href="style.css">
+    <!-- Tema escuro: ligado/desligado por js/tema.js (propriedade "disabled"). -->
+    <link rel="stylesheet" href="tema-escuro.css" id="tema-escuro-css">
+    <!-- SEM defer: aplica o tema salvo antes da página ser pintada (evita flash). -->
+    <script src="js/tema.js"></script>
+    <script src="js/site.js" defer></script>
+    <script src="js/notificacoes.js" defer></script>
+    <script src="js/validacoes.js" defer></script>
+    <script src="js/cadastro-cliente.js" defer></script>
+</head>
+<body class="pagina-login-cliente">
+
+    <main class="login-container">
+
+        <!-- Apresentação da marca -->
+        <section class="login-apresentacao">
+
+            <h2>
+                Faça parte da
+                <span>nossa conexão.</span>
+            </h2>
+
+            <p class="marca-descricao">
+                Crie sua conta e acompanhe seus pedidos com
+                mais transparência em cada entrega.
+            </p>
+
+            <div class="beneficios-login">
+
+                <div class="beneficio">
+                    <span>01</span>
+                    <p>Cadastro rápido e simples</p>
+                </div>
+
+                <div class="beneficio">
+                    <span>02</span>
+                    <p>Acompanhe cada etapa do pedido</p>
+                </div>
+
+                <div class="beneficio">
+                    <span>03</span>
+                    <p>Receba atualizações importantes</p>
+                </div>
+
+            </div>
+
+            <div class="login-frase-final">
+                <span aria-hidden="true">✦</span>
+                Mais transparência em cada entrega.
+            </div>
+
+        </section>
+
+        <!-- Cartão de cadastro -->
+        <section class="login-card">
+
+            <a href="index.html" class="login-logo" aria-label="Vestis Express - Página inicial">
+                <h1>Vestis <span>Express</span></h1>
+                <p>Moda, conexão e agilidade.</p>
+            </a>
+
+            <div class="login-titulo">
+                <span class="login-etiqueta">ÁREA DO CLIENTE</span>
+                <h2>Criar conta</h2>
+                <p>Preencha seus dados para começar.</p>
+            </div>
+
+            <!-- Formulário de cadastro -->
+            <form id="form-cadastro-cliente" novalidate>
+
+                <div class="campo">
+                    <label for="nome-cliente">Nome completo</label>
+                    <input
+                        type="text"
+                        id="nome-cliente"
+                        name="nome"
+                        placeholder="Digite seu nome"
+                        minlength="3"
+                        maxlength="32"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="email-cadastro">E-mail</label>
+                    <input
+                        type="email"
+                        id="email-cadastro"
+                        name="email"
+                        placeholder="seuemail@exemplo.com"
+                        maxlength="32"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="senha-cadastro">Senha</label>
+                    <input
+                        type="password"
+                        id="senha-cadastro"
+                        name="senha"
+                        placeholder="Crie uma senha"
+                        minlength="8"
+                        maxlength="32"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="confirmar-senha">Confirmar senha</label>
+                    <input
+                        type="password"
+                        id="confirmar-senha"
+                        name="confirmarSenha"
+                        placeholder="Digite a senha novamente"
+                        minlength="8"
+                        maxlength="32"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="data-nascimento">Data de nascimento</label>
+                    <input
+                        type="date"
+                        id="data-nascimento"
+                        name="dataNascimento"
+                        autocomplete="bday"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn-login">
+                    Criar minha conta
+                    <span aria-hidden="true">→</span>
+                </button>
+
+            </form>
+
+            <!-- Link para quem já tem conta -->
+            <div class="login-cadastro">
+                <p>Já possui uma conta?</p>
+                <a href="login.html">Entrar</a>
+            </div>
+
+            <!-- Retorno à página inicial -->
+            <div class="login-voltar">
+                <a href="index.html">
+                    <span aria-hidden="true">←</span>
+                    Voltar ao início
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="login-rodape">
+        <p>&copy; 2026 Vestis Express. Todos os direitos reservados.</p>
+        <span>Moda, conexão e agilidade.</span>
+    </footer>
+
+</body>
+</html>

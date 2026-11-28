@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Histórico | Vestis Express</title>
+
+    <link rel="stylesheet" href="style.css">
+    <!-- Tema escuro: ligado/desligado por js/tema.js (propriedade "disabled"). -->
+    <link rel="stylesheet" href="tema-escuro.css" id="tema-escuro-css">
+    <!-- SEM defer: aplica o tema salvo antes da página ser pintada (evita flash). -->
+    <script src="js/tema.js"></script>
+    <script src="js/site.js" defer></script>
+    <script src="js/menu.js" defer></script>
+    <script src="js/notificacoes.js" defer></script>
+    <script src="js/validacoes.js" defer></script>
+    <script src="js/api-pedidos.js" defer></script>
+    <script src="js/historico.js" defer></script>
+</head>
+
+<body class="pagina-historico">
+
+    <!-- Estrutura principal da área empresarial -->
+    <div class="dashboard-container">
+
+        <!-- Menu lateral padronizado -->
+        <aside class="menu-lateral">
+
+            <div class="menu-logo">
+                <img class="menu-logo-img" src="assets/LOGO_VestisExpress.png" alt="Vestis Express" width="287" height="266">
+                <p>Moda, conexão e agilidade.</p>
+            </div>
+
+            <!-- Navegação principal -->
+            <nav class="menu-navegacao" aria-label="Menu principal">
+
+                <p class="menu-titulo">MENU PRINCIPAL</p>
+
+                <a href="dashboard.html" class="menu-link">
+                    Dashboard
+                </a>
+
+                <a href="pedidos.html" class="menu-link">
+                    Pedidos
+                </a>
+
+                <a href="novo-pedido.html" class="menu-link">
+                    Novo pedido
+                </a>
+
+                <a href="lojas.html" class="menu-link">
+                    Lojas
+                </a>
+
+                <a href="historico.html"
+                   class="menu-link ativo"
+                   aria-current="page">
+                    Histórico
+                </a>
+
+                <a href="perfil.html" class="menu-link">
+                    Meu perfil
+                </a>
+
+                <a href="premium-page.html" class="menu-link">
+                    Premium Time!
+                </a>
+
+            </nav>
+
+            <!-- Área inferior do menu -->
+            <div class="menu-rodape">
+                <a href="login.html" class="menu-link">
+                    Sair
+                </a>
+            </div>
+
+        </aside>
+
+        <!-- Conteúdo principal -->
+        <main class="dashboard-conteudo">
+
+            <!-- Cabeçalho padronizado -->
+            <header class="dashboard-cabecalho">
+
+                <div class="cabecalho-titulo">
+
+                    <p class="texto-apresentacao">
+                        Vestis Express / Histórico
+                    </p>
+
+                    <h1>Histórico de movimentações</h1>
+
+                    <p>
+                        Consulte as movimentações registradas para as lojas vinculadas à sua conta.
+                    </p>
+
+                </div>
+
+                <div class="cabecalho-acoes">
+
+                    <a href="pedidos.html" class="btn btn-secundario">
+                        Voltar para pedidos
+                    </a>
+
+                </div>
+
+            </header>
+
+            <!-- Indicadores gerais -->
+            <section class="dashboard-indicadores historico-indicadores" aria-label="Resumo do histórico">
+                <article class="indicador historico-card historico-movimentacoes"><span class="historico-icone">↻</span><div><h2>Movimentações registradas</h2><p id="indicador-movimentacoes-total">0</p><small>Registros acumulados no sistema</small></div><span class="historico-tag">Total geral</span></article>
+                <article class="indicador historico-card historico-recentes"><span class="historico-icone">◷</span><div><h2>Atualizações recentes</h2><p id="indicador-movimentacoes-recentes">0</p><small>Alterações registradas nos últimos dias</small></div><span class="historico-tag">Últimos 7 dias</span></article>
+                <article class="indicador historico-card historico-ocorrencias"><span class="historico-icone">!</span><div><h2>Ocorrências por atraso</h2><p id="indicador-ocorrencias">0</p><small>Pedidos marcados automaticamente após o prazo</small></div><span class="historico-tag">Prazo vencido</span></article>
+            </section>
+
+            <!-- Busca e filtros -->
+            <section class="historico-consulta">
+
+                <div class="secao-titulo">
+                    <h2>Consultar movimentações</h2>
+
+                    <p>
+                        Pesquise pelo código do pedido ou pelo nome da loja.
+                    </p>
+                </div>
+
+                <!-- Busca e filtro serão ativados com JavaScript -->
+                <form id="form-busca-historico">
+
+                    <div class="campo-formulario">
+
+                        <label for="buscar-historico">
+                            Buscar movimentação
+                        </label>
+
+                        <input
+                            type="search"
+                            id="buscar-historico"
+                            name="buscar-historico"
+                            placeholder="Ex.: 13 ou Academia Alpha"
+                        >
+
+                    </div>
+
+                    <div class="campo-formulario">
+
+                        <label for="filtro-tipo">
+                            Tipo de movimentação
+                        </label>
+
+                        <select id="filtro-tipo" name="tipo">
+
+                            <option value="todos">
+                                Todas as movimentações
+                            </option>
+
+                            <option value="pedido-criado">Pedido criado</option>
+                            <option value="pedido-importado">Registro inicial importado</option>
+                            <option value="status-atualizado">Status / processo atualizado</option>
+                            <option value="dados-atualizados">Dados do pedido atualizados</option>
+
+                            <option value="entrega">
+                                Entrega
+                            </option>
+
+                            <option value="ocorrencia">Ocorrência automática por atraso</option>
+                            <option value="pedido-excluido">
+                                Pedido excluído
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        id="btn-buscar-historico"
+                        class="btn btn-primario">
+                        Buscar movimentações
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- Tabela de movimentações -->
+            <section class="dashboard-pedidos historico-registros">
+
+                <div class="secao-titulo">
+
+                    <h2>Registro de movimentações</h2>
+
+                    <p>
+                        Cada registro representa uma atualização do pedido.
+                    </p>
+
+                </div>
+
+                <div class="tabela-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Data e hora</th>
+                                <th scope="col">Pedido</th>
+                                <th scope="col">Loja</th>
+                                <th scope="col">Movimentação</th>
+                                <th scope="col">Responsável</th>
+                                <th scope="col">Ação</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="lista-historico" aria-live="polite"></tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- Mensagem para resultados vazios -->
+                <p id="mensagem-sem-historico" hidden role="status">
+                    Carregando movimentações das lojas vinculadas à sua conta...
+                </p>
+                <p id="nota-limite-historico" class="texto-ajuda-historico">
+                    Serão exibidas no máximo 30 movimentações.
+                </p>
+
+            </section>
+
+            <!-- Rodapé padronizado -->
+            <footer class="dashboard-rodape">
+
+                <p>
+                    &copy; 2026 Vestis Express.
+                    Todos os direitos reservados.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

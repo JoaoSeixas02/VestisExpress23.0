@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detalhes do Pedido | Vestis Express</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <!-- Tema escuro: ligado/desligado por js/tema.js (propriedade "disabled"). -->
+    <link rel="stylesheet" href="tema-escuro.css" id="tema-escuro-css">
+    <!-- SEM defer: aplica o tema salvo antes da página ser pintada (evita flash). -->
+    <script src="js/tema.js"></script>
+    <script src="js/site.js" defer></script>
+    <script src="js/menu.js" defer></script>
+    <script src="js/notificacoes.js" defer></script>
+    <script src="js/validacoes.js" defer></script>
+    <script src="js/api-pedidos.js" defer></script>
+    <script src="js/detalhes-pedidos.js" defer></script>
+</head>
+<body>
+
+    <!-- Estrutura principal da área empresarial -->
+    <div class="dashboard-container">
+
+        <!-- Menu lateral de navegação -->
+        <aside class="menu-lateral">
+
+            <!-- Identificação visual da marca -->
+            <div class="menu-logo">
+                <img class="menu-logo-img" src="assets/LOGO_VestisExpress.png" alt="Vestis Express" width="287" height="266">
+                <p>Painel empresarial</p>
+            </div>
+
+            <!-- Links para as páginas do sistema -->
+            <nav class="menu-navegacao">
+
+                <p class="menu-titulo">MENU PRINCIPAL</p>
+
+                <a href="dashboard.html" class="menu-link">
+                    Dashboard
+                </a>
+
+                <a href="pedidos.html" class="menu-link ativo">
+                    Pedidos
+                </a>
+
+                <a href="novo-pedido.html" class="menu-link">
+                    Novo pedido
+                </a>
+
+                <a href="lojas.html" class="menu-link">
+                    Lojas
+                </a>
+
+                <a href="historico.html" class="menu-link">
+                    Histórico
+                </a>
+
+                <a href="perfil.html" class="menu-link">
+                    Meu perfil
+                </a>
+
+                <a href="premium-page.html" class="menu-link">
+                    Premium Time!
+                </a>
+
+            </nav>
+
+            <!-- Acesso para sair da área empresarial -->
+            <div class="menu-rodape">
+                <a href="login.html" class="menu-link">
+                    Sair da conta
+                </a>
+            </div>
+
+        </aside>
+
+        <!-- Conteúdo principal da página -->
+        <main class="dashboard-conteudo">
+
+            <!-- Cabeçalho da página -->
+            <header class="dashboard-cabecalho">
+
+                <div class="cabecalho-titulo">
+                    <p class="texto-apresentacao">
+                        VESTIS EXPRESS / PEDIDOS / DETALHES
+                    </p>
+
+                    <h2>Detalhes do pedido</h2>
+
+                    <p>
+                        Consulte os dados cadastrados e as movimentações registradas pela API.
+                    </p>
+                </div>
+
+                <div class="cabecalho-acoes">
+                    <a href="#" id="btn-alterar-pedido" class="btn btn-primario" hidden>
+                        Alterar pedido
+                    </a>
+                    <a href="pedidos.html" class="btn btn-secundario">
+                        Voltar para pedidos
+                    </a>
+                </div>
+
+            </header>
+
+            <p id="mensagem-detalhes" class="aviso-integracao" role="alert" hidden></p>
+
+            <!-- Identificação do pedido -->
+            <section class="detalhes-identificacao">
+
+                <div>
+                    <p>Pedido</p>
+                    <h2 id="codigo-pedido">Carregando...</h2>
+                </div>
+
+                <div>
+                    <p>Status atual</p>
+                    <span id="status-pedido" class="status">
+                        Carregando...
+                    </span>
+                </div>
+
+                <div>
+                    <p>Data do pedido</p>
+                    <p id="data-pedido">Carregando...</p>
+                </div>
+
+            </section>
+
+            <!-- Resumo do que está acontecendo agora -->
+            <section class="pedido-status-atual">
+
+                <h2>O que está acontecendo agora?</h2>
+
+                <p id="resumo-status-pedido">
+                    Carregando informações do pedido...
+                </p>
+
+                <div class="status-atual-detalhes">
+
+                    <div>
+                        <h3>Etapa atual</h3>
+                        <p id="etapa-atual">—</p>
+                    </div>
+
+                    <div>
+                        <h3>Próxima etapa</h3>
+                        <p id="proxima-etapa">—</p>
+                    </div>
+
+                    <div>
+                        <h3>Previsão de entrega</h3>
+                        <p id="previsao-entrega">—</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Informações do cliente e do pedido -->
+            <section class="pedido-informacoes">
+
+                <h2>Informações do pedido</h2>
+
+                <div class="informacoes-grid">
+                    <div>
+                        <h3>Loja vinculada</h3>
+                        <p id="loja-pedido">—</p>
+                    </div>
+                    <div>
+                        <h3>Cliente</h3>
+                        <p id="nome-cliente">—</p>
+                    </div>
+                    <div>
+                        <h3>Responsável</h3>
+                        <p id="responsavel-pedido">—</p>
+                    </div>
+                    <div>
+                        <h3>Produto / pedido</h3>
+                        <p id="nome-produto">—</p>
+                    </div>
+                    <div>
+                        <h3>Descrição</h3>
+                        <p id="descricao-pedido">—</p>
+                    </div>
+                    <div>
+                        <h3>Quantidade de peças</h3>
+                        <p id="quantidade-pedido">—</p>
+                    </div>
+                    <div>
+                        <h3>Valor total</h3>
+                        <p id="valor-pedido">—</p>
+                    </div>
+                    <div>
+                        <h3>Modelo</h3>
+                        <p id="modelo-pedido">—</p>
+                    </div>
+                    <div>
+                        <h3>Tecido</h3>
+                        <p id="tecido-pedido">—</p>
+                    </div>
+                    <div>
+                        <h3>Tempo estimado de produção</h3>
+                        <p id="tempo-pedido">—</p>
+                    </div>
+                    <div>
+                        <h3>Última atualização</h3>
+                        <p id="ultima-atualizacao-pedido">—</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Histórico de movimentações -->
+            <section class="pedido-historico">
+
+                <h2>Últimas atualizações registradas</h2>
+
+                <ul id="lista-historico-pedido" aria-live="polite"></ul>
+
+                <a href="historico.html" id="link-historico-completo" class="link-ver-todos">
+                    Consultar histórico completo
+                </a>
+
+            </section>
+
+            <!-- Rodapé -->
+            <footer class="dashboard-rodape">
+                <p>
+                    &copy; 2026 Vestis Express.
+                    Todos os direitos reservados.
+                </p>
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vestis Express | Acesso</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <!-- Tema escuro: ligado/desligado por js/tema.js (propriedade "disabled"). -->
+    <link rel="stylesheet" href="tema-escuro.css" id="tema-escuro-css">
+    <!-- SEM defer: aplica o tema salvo antes da página ser pintada (evita flash). -->
+    <script src="js/tema.js"></script>
+    <script src="js/site.js" defer></script>
+    <script src="js/validacoes.js" defer></script>
+</head>
+<body class="pagina-inicial">
+
+    <header class="inicio-cabecalho">
+        <a href="index.html" class="inicio-marca" aria-label="Vestis Express - Página inicial">
+            <h1>Vestis <span>Express</span></h1>
+            <p>Moda, conexão e agilidade.</p>
+        </a>
+
+        <span class="inicio-etiqueta">Rastreamento e gestão de pedidos</span>
+    </header>
+
+    <main class="inicio-conteudo">
+        <section class="inicio-hero">
+            <div class="inicio-apresentacao">
+                <span class="inicio-selo"><span class="selo-ponto"></span> BEM-VINDO AO VESTIS EXPRESS</span>
+                <h2>Seus pedidos,<br><span>sempre no caminho certo.</span></h2>
+                <p class="inicio-descricao">
+                    Acompanhe cada etapa da produção e entrega em uma plataforma feita para conectar
+                    clientes, lojas e equipes com mais clareza e organização.
+                </p>
+                <div class="inicio-hero-acoes">
+                    <a href="login.html" class="inicio-botao inicio-botao-empresa">Entrar na plataforma <span aria-hidden="true">→</span></a>
+                    <a href="cadastro-cliente.html" class="inicio-link-secundario">Ainda não tem conta? <strong>Cadastre-se</strong></a>
+                </div>
+                <div class="inicio-confiança">
+                    <span><b>✓</b> Acompanhamento por etapas</span>
+                    <span><b>✓</b> Atualizações organizadas</span>
+                </div>
+            </div>
+            <div class="inicio-hero-visual" aria-label="Ilustração de jeans e encomenda" role="img">
+                <img src="assets/inicio-hero.svg" alt="">
+                <div class="inicio-flutuante inicio-flutuante-status">
+                    <span class="status-ponto"></span><div><strong>Pedido em movimento</strong><small>Produção e entrega conectadas</small></div>
+                </div>
+                <div class="inicio-flutuante inicio-flutuante-etapas">
+                    <span class="etapas-icone">✓</span><div><strong>Etapas claras</strong><small>Do pedido à entrega</small></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="inicio-beneficios" aria-label="Benefícios da plataforma">
+            <article class="inicio-beneficio"><span class="beneficio-icone">01</span><div><h3>Mais visibilidade</h3><p>Consulte o andamento dos pedidos sem perder informações importantes.</p></div></article>
+            <article class="inicio-beneficio"><span class="beneficio-icone">02</span><div><h3>Fluxo organizado</h3><p>Entenda as etapas de produção, preparação e entrega.</p></div></article>
+            <article class="inicio-beneficio"><span class="beneficio-icone">03</span><div><h3>Conexão com a loja</h3><p>Centralize o acompanhamento entre clientes e equipes.</p></div></article>
+        </section>
+
+        <!-- Novidades, atualizações e notícias -->
+        <section class="inicio-novidades" aria-labelledby="titulo-novidades">
+            <div class="inicio-novidades-cabecalho">
+                <h3 id="titulo-novidades">Novidades</h3>
+                <p>Atualizações e notícias da Vestis Express.</p>
+            </div>
+
+            <div class="inicio-novidades-lista">
+
+                <article class="inicio-novidade">
+                    <span class="inicio-novidade-tag tag-update">UPDATE</span>
+                    <h4>Acesso unificado</h4>
+                    <p>
+                        Agora parceiros e clientes entram pelo mesmo
+                        lugar: basta fazer login ou criar sua conta.
+                    </p>
+                    <time datetime="2026-10-22">22/10/2026</time>
+                </article>
+
+                <article class="inicio-novidade">
+                    <span class="inicio-novidade-tag tag-novidade">NOVIDADE</span>
+                    <h4>Equipe da loja</h4>
+                    <p>
+                        Em breve, convide funcionários para a sua loja
+                        e acompanhe os pedidos de cada um.
+                    </p>
+                    <time datetime="2026-10-20">20/10/2026</time>
+                </article>
+
+                <article class="inicio-novidade">
+                    <span class="inicio-novidade-tag tag-noticia">NOTÍCIA</span>
+                    <h4>Acompanhamento por etapas</h4>
+                    <p>
+                        Veja em qual processo está cada pedido: corte,
+                        costura, pintura, acabamento e conclusão.
+                    </p>
+                    <time datetime="2026-10-15">15/10/2026</time>
+                </article>
+
+            </div>
+        </section>
+
+        <p class="inicio-ajuda">
+            Entre ou crie sua conta para continuar.
+        </p>
+    </main>
+
+    <footer class="inicio-rodape">
+        <p>&copy; 2026 Vestis Express. Todos os direitos reservados.</p>
+        <span>Feito para conectar pessoas, pedidos e entregas.</span>
+    </footer>
+
+</body>
+</html>

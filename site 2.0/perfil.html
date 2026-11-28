@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meu Perfil | Vestis Express</title>
+
+    <link rel="stylesheet" href="style.css">
+    <!-- Tema escuro: ligado/desligado por js/tema.js (propriedade "disabled"). -->
+    <link rel="stylesheet" href="tema-escuro.css" id="tema-escuro-css">
+    <!-- SEM defer: aplica o tema salvo antes da página ser pintada (evita flash). -->
+    <script src="js/tema.js"></script>
+    <script src="js/site.js" defer></script>
+    <script src="js/menu.js" defer></script>
+    <script src="js/notificacoes.js" defer></script>
+    <script src="js/validacoes.js" defer></script>
+    <script src="js/premium.js" defer></script>
+    <script src="js/perfil.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Estrutura principal da área empresarial -->
+    <div class="dashboard-container">
+
+        <!-- Menu lateral padronizado -->
+        <aside class="menu-lateral">
+
+            <div class="menu-logo">
+                <img class="menu-logo-img" src="assets/LOGO_VestisExpress.png" alt="Vestis Express" width="287" height="266">
+                <p>Moda, conexão e agilidade.</p>
+            </div>
+
+            <!-- Navegação principal -->
+            <nav class="menu-navegacao" aria-label="Menu principal">
+
+                <p class="menu-titulo">MENU PRINCIPAL</p>
+
+                <a href="dashboard.html" class="menu-link">
+                    Dashboard
+                </a>
+
+                <a href="pedidos.html" class="menu-link">
+                    Pedidos
+                </a>
+
+                <a href="novo-pedido.html" class="menu-link">
+                    Novo pedido
+                </a>
+
+                <a href="lojas.html" class="menu-link">
+                    Lojas
+                </a>
+
+                <a href="historico.html" class="menu-link">
+                    Histórico
+                </a>
+
+                <a href="perfil.html"
+                   class="menu-link ativo"
+                   aria-current="page">
+                    Meu perfil
+                </a>
+
+                <a href="premium-page.html" class="menu-link">
+                    Premium Time!
+                </a>
+
+            </nav>
+
+            <!-- Área inferior do menu -->
+            <div class="menu-rodape">
+                <a href="login.html" class="menu-link">
+                    Sair
+                </a>
+            </div>
+
+        </aside>
+
+        <!-- Conteúdo principal -->
+        <main class="dashboard-conteudo">
+
+            <!-- Cabeçalho padronizado -->
+            <header class="dashboard-cabecalho">
+
+                <div class="cabecalho-titulo">
+
+                    <p class="texto-apresentacao">
+                        Vestis Express / Minha conta
+                    </p>
+
+                    <h1>Meu perfil</h1>
+
+                    <p>
+                        Consulte suas informações pessoais e gerencie
+                        as preferências da sua conta.
+                    </p>
+
+                </div>
+
+            </header>
+            
+            
+        <!-- Capa do perfil (apenas visual: a personalização da capa foi removida) -->
+           
+            <!-- Resumo do usuário -->
+            <section class="perfil-resumo">
+
+                <div class="perfil-avatar-area">
+
+                    <div class="perfil-avatar" id="perfil-avatar">
+                        <img
+                            id="imagem-perfil"
+                            src=""
+                            alt="Ícone de perfil"
+                            hidden
+                        >
+
+                        <span id="iniciais-perfil">US</span>
+                    </div>
+
+                    <button type="button" id="alterar-icone" class="btn btn-secundario" aria-expanded="false" aria-controls="seletor-icones">
+                        Alterar ícone
+                    </button>
+                    <button type="button" id="remover-icone" class="btn btn-secundario">
+                        Remover ícone
+                    </button>
+                    <!-- Ícones pré-definidos (máx. 256x256px). Não há envio de arquivos. -->
+                    <div id="seletor-icones" class="seletor-icones" role="group" aria-label="Escolha um ícone de perfil" hidden>
+                        <button type="button" class="icone-opcao" data-icone="icones/icone-camiseta.svg" aria-label="Ícone Camiseta" title="Camiseta">
+                            <img src="icones/icone-camiseta.svg" alt="" width="64" height="64">
+                        </button>
+                        <button type="button" class="icone-opcao" data-icone="icones/icone-calca.svg" aria-label="Ícone Calça" title="Calça">
+                            <img src="icones/icone-calca.svg" alt="" width="64" height="64">
+                        </button>
+                        <button type="button" class="icone-opcao" data-icone="icones/icone-vestido.svg" aria-label="Ícone Vestido" title="Vestido">
+                            <img src="icones/icone-vestido.svg" alt="" width="64" height="64">
+                        </button>
+                        <button type="button" class="icone-opcao" data-icone="icones/icone-tesoura.svg" aria-label="Ícone Tesoura" title="Tesoura">
+                            <img src="icones/icone-tesoura.svg" alt="" width="64" height="64">
+                        </button>
+                        <button type="button" class="icone-opcao" data-icone="icones/icone-carretel.svg" aria-label="Ícone Carretel" title="Carretel">
+                            <img src="icones/icone-carretel.svg" alt="" width="64" height="64">
+                        </button>
+                        <button type="button" class="icone-opcao" data-icone="icones/icone-botao.svg" aria-label="Ícone Botão" title="Botão">
+                            <img src="icones/icone-botao.svg" alt="" width="64" height="64">
+                        </button>
+                        <button type="button" class="icone-opcao" data-icone="icones/icone-cabide.svg" aria-label="Ícone Cabide" title="Cabide">
+                            <img src="icones/icone-cabide.svg" alt="" width="64" height="64">
+                        </button>
+                        <button type="button" class="icone-opcao" data-icone="icones/icone-etiqueta.svg" aria-label="Ícone Etiqueta" title="Etiqueta">
+                            <img src="icones/icone-etiqueta.svg" alt="" width="64" height="64">
+                        </button>
+                    </div>
+                    </div>
+
+                <div class="perfil-resumo-informacoes">
+
+                    <p class="perfil-etiqueta">PERFIL DA CONTA</p>
+
+                    <h2 id="nome-exibicao">Usuário do sistema</h2>
+
+                    <p id="email-exibicao">
+                        usuario@vestis.com
+                    </p>
+
+                </div>
+
+                <div class="perfil-status">
+                    <span class="perfil-status-ponto"></span>
+                    Conta ativa
+                </div>
+
+            </section>
+
+            <!-- Box Premium: conteúdo definido por premium_check / premium_datetime (API) -->
+            <section class="perfil-premium" id="perfil-premium" aria-labelledby="perfil-premium-titulo">
+
+                <div class="perfil-premium-icone" aria-hidden="true">&#9733;</div>
+
+                <div class="perfil-premium-corpo">
+                    <p class="perfil-premium-etiqueta">VESTIS PREMIUM</p>
+                    <h2 id="perfil-premium-titulo">Assinatura Premium</h2>
+                    <p id="perfil-premium-texto" class="perfil-premium-texto" aria-live="polite">
+                        Carregando informações do Premium...
+                    </p>
+                </div>
+
+                <a id="perfil-premium-link" class="perfil-premium-link" href="premium-page.html" hidden>
+                    Conhecer o Premium Time!
+                </a>
+
+            </section>
+
+            <!-- Formulário principal do perfil -->
+            <section class="perfil-dados">
+
+                <div class="secao-titulo perfil-secao-cabecalho">
+
+                    <h2>Informações pessoais</h2>
+
+                    <p>
+                        Nome, e-mail e data de nascimento são somente leitura.
+                        Você pode atualizar apenas o telefone.
+                    </p>
+
+                </div>
+
+                <form id="form-perfil">
+
+                    <!-- Dados pessoais -->
+                    <fieldset class="perfil-grupo">
+
+                        <legend>Dados da conta</legend>
+
+                        <div class="perfil-grade-campos">
+
+                            <div class="campo-formulario">
+
+                                <label for="nome-usuario">
+                                    Nome completo
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="nome-usuario"
+                                    name="nome-usuario"
+                                    placeholder="Digite seu nome completo"
+                                    autocomplete="name"
+                                    readonly
+                                    aria-readonly="true"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="campo-formulario">
+
+                                <label for="email-usuario">
+                                    E-mail
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="email-usuario"
+                                    name="email-usuario"
+                                    placeholder="usuario@exemplo.com"
+                                    autocomplete="email"
+                                    readonly
+                                    aria-readonly="true"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="campo-formulario">
+
+                                <label for="telefone-usuario">
+                                    Telefone
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    id="telefone-usuario"
+                                    name="telefone-usuario"
+                                    placeholder="(00) 00000-0000"
+                                    autocomplete="tel"
+                                    maxlength="32"
+                                >
+
+                            </div>
+
+                            <div class="campo-formulario">
+                                <label for="nascimento-usuario">
+                                    Data de nascimento
+                                </label>
+                                <input
+                                    type="date"
+                                    id="nascimento-usuario"
+                                    name="birth_datatime"
+                                    autocomplete="bday"
+                                    readonly
+                                    aria-readonly="true"
+                                >
+                            </div>
+
+                        </div>
+
+                    </fieldset>
+
+                    <!-- Ações do perfil -->
+                    <div class="acoes-formulario perfil-acoes">
+
+                        <button
+                            type="reset"
+                            class="btn btn-secundario">
+                            Descartar alterações
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="btn btn-primario">
+                            Salvar alterações
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- Segurança da conta -->
+            <section class="perfil-seguranca">
+
+                <div class="secao-titulo perfil-secao-cabecalho">
+
+                    <h2>Segurança da conta</h2>
+
+                    <p>
+                        Mantenha sua conta protegida usando uma senha segura.
+                    </p>
+
+                </div>
+
+                <form id="form-alterar-senha">
+
+                    <fieldset class="perfil-grupo">
+
+                        <legend>Alterar senha</legend>
+
+                        <div class="perfil-grade-campos">
+
+                            <div class="campo-formulario">
+
+                                <label for="senha-atual">
+                                    Senha atual
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="senha-atual"
+                                    name="senha-atual"
+                                    autocomplete="current-password"
+                                    placeholder="Digite sua senha atual"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="campo-formulario">
+
+                                <label for="nova-senha">
+                                    Nova senha
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="nova-senha"
+                                    name="nova-senha"
+                                    autocomplete="new-password"
+                                    minlength="8"
+                                    maxlength="32"
+                                    placeholder="Mínimo de 8 caracteres"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="campo-formulario">
+
+                                <label for="confirmar-senha">
+                                    Confirmar nova senha
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="confirmar-senha"
+                                    name="confirmar-senha"
+                                    autocomplete="new-password"
+                                    minlength="8"
+                                    maxlength="32"
+                                    placeholder="Digite novamente a nova senha"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+                    </fieldset>
+
+                    <div class="acoes-formulario perfil-acoes">
+
+                        <button
+                            type="submit"
+                            class="btn btn-primario">
+                            Atualizar senha
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+            </section>
+
+            <!-- Rodapé padronizado -->
+            <footer class="dashboard-rodape">
+
+                <p>
+                    &copy; 2026 Vestis Express.
+                    Todos os direitos reservados.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
