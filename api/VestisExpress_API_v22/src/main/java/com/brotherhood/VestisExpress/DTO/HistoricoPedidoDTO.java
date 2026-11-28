@@ -1,0 +1,47 @@
+package com.brotherhood.VestisExpress.DTO;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+public record HistoricoPedidoDTO(
+        Integer id_historico,
+        Integer id_registro,
+        String operacao,
+        LocalDateTime data_hora,
+        String usuario_db,
+        Integer app_usuario_id,
+        Integer old_id_faction,
+        Integer old_id_responsavel,
+        String old_card,
+        String old_process_name,
+        Integer old_quantidade,
+        LocalDateTime old_date_p_entrega,
+        BigDecimal old_custo,
+        Integer new_id_faction,
+        Integer new_id_responsavel,
+        String new_card,
+        String new_process_name,
+        Integer new_quantidade,
+        LocalDateTime new_date_p_entrega,
+        BigDecimal new_custo,
+        Integer old_pedido_id,
+        Integer new_pedido_id,
+        Integer old_code_var,
+        Integer new_code_var,
+        String old_nome_da_loja,
+        String new_nome_da_loja,
+        String old_nome,
+        String new_nome,
+        String old_pedido_texto,
+        String new_pedido_texto,
+        String old_cliente,
+        String new_cliente,
+        String old_modelo,
+        String new_modelo,
+        String old_tecido,
+        String new_tecido,
+        Integer old_tempo,
+        Integer new_tempo,
+        String old_ocorrencia,
+        String new_ocorrencia
+) {}
